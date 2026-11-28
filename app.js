@@ -211,7 +211,7 @@ function openLesson(schoolTitle, moduleTitle) {
 <button onclick="document.getElementById('lessonViewer').hidden = true">
   Close Lesson
 </button>
-
+  `;
 
   lessonViewer.scrollIntoView({ behavior: "smooth" });
 }
