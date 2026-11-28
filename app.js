@@ -123,27 +123,94 @@ function openLesson(schoolTitle, moduleTitle) {
   lessonViewer.hidden = false;
 
   lessonViewer.innerHTML = `
-    <h2>${moduleTitle}</h2>
-    <p><strong>${schoolTitle}</strong></p>
+  <div style="background:linear-gradient(135deg,#101b3c,#34216b);color:white;padding:25px;border-radius:18px;margin-bottom:22px;">
+  <p style="color:#a9b9ff;font-weight:bold;">JOZZY AUTOMATION • BEGINNER LEVEL</p>
+  <h2 style="font-size:28px;">What Is Artificial Intelligence?</h2>
+  <p>Welcome to your first AI lesson. Discover how intelligent technology works and how you can use it to create opportunities.</p>
+  <span style="background:#6548c8;padding:7px 12px;border-radius:20px;">Lesson 01</span>
+</div>
 
-    <h3>Welcome to this lesson</h3>
-    <p>You are now learning with JOZZY AUTOMATION.</p>
+<h3>🎯 Lesson Objectives</h3>
+<p>By the end of this lesson, you should be able to:</p>
+<ul>
+  <li>Explain what Artificial Intelligence means.</li>
+  <li>Identify everyday examples of AI.</li>
+  <li>Understand how AI helps people solve problems.</li>
+  <li>Recognise opportunities to use AI in business and content creation.</li>
+</ul>
 
-    <h3>Lesson Overview</h3>
-    <p>This lesson will introduce you to ${moduleTitle} and explain its importance.</p>
+<div style="background:#eef2ff;padding:20px;border-radius:16px;color:#172554;margin:20px 0;">
+  <h3>🧠 What Is Artificial Intelligence?</h3>
+  <p>Artificial Intelligence, commonly called AI, is technology that enables computers and machines to perform tasks that normally require human intelligence.</p>
+  <p>These tasks can include understanding language, recognising images, identifying patterns, generating content and making predictions.</p>
+  <p><strong>In simple words:</strong> AI helps machines perform certain intelligent tasks that people would otherwise have to do themselves.</p>
+</div>
 
-    <h3>What You Will Learn</h3>
-    <ul>
-      <li>Understand the basic concepts.</li>
-      <li>Learn important terms and principles.</li>
-      <li>Explore practical examples.</li>
-      <li>Apply what you have learned.</li>
-    </ul>
+<h3>📊 How AI Works</h3>
+<div style="background:#111827;padding:20px;border-radius:16px;color:white;text-align:center;">
+  <div style="background:#263c70;padding:15px;border-radius:12px;">
+    <h3>1. INPUT</h3>
+    <p>You give the AI information or instructions.</p>
+  </div>
+  <p style="font-size:25px;">⬇️</p>
+  <div style="background:#49318c;padding:15px;border-radius:12px;">
+    <h3>2. PROCESSING</h3>
+    <p>The AI analyses information using patterns it has learned.</p>
+  </div>
+  <p style="font-size:25px;">⬇️</p>
+  <div style="background:#12665e;padding:15px;border-radius:12px;">
+    <h3>3. OUTPUT</h3>
+    <p>The AI produces a response, prediction or result.</p>
+  </div>
+</div>
 
-    <button onclick="document.getElementById('lessonViewer').hidden = true">
-      Close Lesson
-    </button>
-  `;
+<h3>🌍 AI in Everyday Life</h3>
+<p>You may already use AI without realising it.</p>
+
+<div style="background:#fff7ed;padding:18px;border-radius:15px;color:#431407;margin:12px 0;">
+  <h3>📱 Smartphones</h3>
+  <p>Face recognition can help identify the owner of a phone. Voice assistants can understand spoken instructions.</p>
+</div>
+
+<div style="background:#ecfeff;padding:18px;border-radius:15px;color:#164e63;margin:12px 0;">
+  <h3>🎬 Content Creation</h3>
+  <p>AI tools can help creators generate images, write scripts, produce videos and develop creative ideas.</p>
+</div>
+
+<div style="background:#f5f3ff;padding:18px;border-radius:15px;color:#3b0764;margin:12px 0;">
+  <h3>🛒 Online Shopping</h3>
+  <p>Shopping platforms can use AI to recommend products based on customer interests and previous activity.</p>
+</div>
+
+<h3>💼 How Can AI Create Opportunities?</h3>
+<ul>
+  <li>Creating and selling digital products.</li>
+  <li>Producing videos for YouTube and social media.</li>
+  <li>Helping businesses with customer support.</li>
+  <li>Offering AI-assisted design and writing services.</li>
+  <li>Automating repetitive business tasks.</li>
+</ul>
+
+<div style="background:#102d27;color:white;padding:20px;border-radius:16px;margin:20px 0;">
+  <h3>📝 Practical Activity</h3>
+  <p>Imagine you own a small clothing business.</p>
+  <p>Write down three ways AI could help you run that business more efficiently.</p>
+  <p><strong>Example:</strong> AI could help create product descriptions for your clothes.</p>
+</div>
+
+<div style="background:#fff7ed;color:#431407;padding:20px;border-radius:16px;">
+  <h3>⭐ Key Takeaways</h3>
+  <ul>
+    <li>AI stands for Artificial Intelligence.</li>
+    <li>AI can analyse information and generate useful outputs.</li>
+    <li>AI is already used in everyday activities.</li>
+    <li>People can use AI to improve productivity and build businesses.</li>
+  </ul>
+</div>
+
+<button onclick="document.getElementById('lessonViewer').hidden = true">
+  Close Lesson
+</button>
 
   lessonViewer.scrollIntoView({ behavior: "smooth" });
 }
