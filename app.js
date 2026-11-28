@@ -67,3 +67,33 @@ const learningSchools = [
   }
 ];
 // DISPLAY THE JOZZY AUTOMATION LEARNING SCHOOLS
+// DISPLAY EXPANDABLE JOZZY AUTOMATION LEARNING SCHOOLS
+const schoolGrid = document.getElementById("schoolGrid");
+
+schoolGrid.innerHTML = learningSchools.map((school, i) => `
+  <article class="card">
+    <div class="emoji">🎓</div>
+    <h3>${String(i + 1).padStart(2, "0")}. ${school.title}</h3>
+    <p>${school.description}</p>
+    <p><strong>${school.modules.length} learning modules</strong></p>
+
+    <button class="school-toggle" data-school="${i}">
+      View Modules
+    </button>
+
+    <ul class="school-modules" id="modules-${i}" hidden>
+      ${school.modules.map(module => `<li>${module}</li>`).join("")}
+    </ul>
+  </article>
+`).join("");
+
+document.querySelectorAll(".school-toggle").forEach(button => {
+  button.addEventListener("click", () => {
+    const modules = document.getElementById(
+      `modules-${button.dataset.school}`
+    );
+
+    modules.hidden = !modules.hidden;
+    button.textContent = modules.hidden ? "View Modules" : "Hide Modules";
+  });
+});
