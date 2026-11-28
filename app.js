@@ -67,16 +67,3 @@ const learningSchools = [
   }
 ];
 // DISPLAY THE JOZZY AUTOMATION LEARNING SCHOOLS
-const schoolGrid = document.getElementById("schoolGrid");
-
-schoolGrid.innerHTML = learningSchools.map((school, i) => `
-  <article class="card">
-    <div class="emoji">🎓</div>
-    <h3>${String(i + 1).padStart(2, "0")}. ${school.title}</h3>
-    <p>${school.description}</p>
-    <p><strong>${school.modules.length} learning modules</strong></p>
-    <ul>
-      ${school.modules.map(module => `<li>${module}</li>`).join("")}
-    </ul>
-  </article>
-`).join("");
