@@ -108,11 +108,42 @@ document.querySelectorAll(".module-link").forEach(button => {
     const school = learningSchools[button.dataset.school];
     const module = school.modules[button.dataset.module];
 
-    alert(
-      "JOZZY AUTOMATION\n\n" +
-      school.title + "\n\n" +
-      "Lesson: " + module + "\n\n" +
-      "Your lesson will be available here soon!"
-    );
+  openLesson(school.title, module);
   });
 });
+// JOZZY AUTOMATION LESSON VIEWER
+const lessonViewer = document.createElement("section");
+lessonViewer.id = "lessonViewer";
+lessonViewer.className = "card";
+lessonViewer.hidden = true;
+
+schoolGrid.after(lessonViewer);
+
+function openLesson(schoolTitle, moduleTitle) {
+  lessonViewer.hidden = false;
+
+  lessonViewer.innerHTML = `
+    <h2>${moduleTitle}</h2>
+    <p><strong>${schoolTitle}</strong></p>
+
+    <h3>Welcome to this lesson</h3>
+    <p>You are now learning with JOZZY AUTOMATION.</p>
+
+    <h3>Lesson Overview</h3>
+    <p>This lesson will introduce you to ${moduleTitle} and explain its importance.</p>
+
+    <h3>What You Will Learn</h3>
+    <ul>
+      <li>Understand the basic concepts.</li>
+      <li>Learn important terms and principles.</li>
+      <li>Explore practical examples.</li>
+      <li>Apply what you have learned.</li>
+    </ul>
+
+    <button onclick="document.getElementById('lessonViewer').hidden = true">
+      Close Lesson
+    </button>
+  `;
+
+  lessonViewer.scrollIntoView({ behavior: "smooth" });
+}
