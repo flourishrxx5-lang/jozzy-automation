@@ -82,7 +82,13 @@ schoolGrid.innerHTML = learningSchools.map((school, i) => `
     </button>
 
     <ul class="school-modules" id="modules-${i}" hidden>
-      ${school.modules.map(module => `<li>${module}</li>`).join("")}
+    ${school.modules.map((module, moduleIndex) => `
+  <li>
+    <button class="module-link" data-school="${i}" data-module="${moduleIndex}">
+      ${module}
+    </button>
+  </li>
+`).join("")}
     </ul>
   </article>
 `).join("");
@@ -95,5 +101,18 @@ document.querySelectorAll(".school-toggle").forEach(button => {
 
     modules.hidden = !modules.hidden;
     button.textContent = modules.hidden ? "View Modules" : "Hide Modules";
+  });
+});
+document.querySelectorAll(".module-link").forEach(button => {
+  button.addEventListener("click", () => {
+    const school = learningSchools[button.dataset.school];
+    const module = school.modules[button.dataset.module];
+
+    alert(
+      "JOZZY AUTOMATION\n\n" +
+      school.title + "\n\n" +
+      "Lesson: " + module + "\n\n" +
+      "Your lesson will be available here soon!"
+    );
   });
 });
