@@ -18,3 +18,51 @@ const schools=[
 document.getElementById("schoolGrid").innerHTML=schools.map((s,i)=>`<article class="card"><div class="emoji">${s[0]}</div><h3>${String(i+1).padStart(2,"0")}. ${s[1]}</h3><p>${s[2]}</p></article>`).join("");
 document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("menu").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+// JOZZY AUTOMATION - LEARNING PATH
+const learningSchools = [
+  {
+    title: "AI & Artificial Intelligence",
+    description: "Learn how to use AI tools to solve problems and build income opportunities.",
+    modules: ["AI Fundamentals", "AI Tools", "Prompt Engineering", "AI Projects"]
+  },
+  {
+    title: "AI Filmmaking & Content Creation",
+    description: "Create videos, stories, images and engaging digital content with AI.",
+    modules: ["Storytelling", "AI Images", "AI Video", "Content Production"]
+  },
+  {
+    title: "YouTube Automation",
+    description: "Build and grow YouTube channels with effective content systems.",
+    modules: ["Channel Setup", "Niche Research", "Video Production", "Growth & Monetization"]
+  },
+  {
+    title: "Digital Marketing & Sales",
+    description: "Learn how to attract customers, market products and make sales.",
+    modules: ["Marketing Basics", "Customer Psychology", "Copywriting", "Sales Funnels"]
+  },
+  {
+    title: "Freelancing & Remote Work",
+    description: "Turn valuable skills into paid services for clients.",
+    modules: ["Choosing a Skill", "Portfolio Building", "Finding Clients", "Client Management"]
+  },
+  {
+    title: "Business & Entrepreneurship",
+    description: "Learn how to build, manage and grow a real business.",
+    modules: ["Business Ideas", "Market Research", "Business Models", "Scaling"]
+  },
+  {
+    title: "Automation & Productivity",
+    description: "Build systems that reduce repetitive work and save time.",
+    modules: ["Automation Basics", "No-Code Tools", "Workflow Design", "Practical Projects"]
+  },
+  {
+    title: "Digital Products & E-commerce",
+    description: "Create and sell digital and physical products online.",
+    modules: ["Product Research", "Product Creation", "Online Stores", "Customer Experience"]
+  },
+  {
+    title: "Money & Financial Skills",
+    description: "Understand pricing, budgeting, profit and business finance.",
+    modules: ["Money Management", "Pricing", "Profit & Loss", "Financial Planning"]
+  }
+];
