@@ -212,5 +212,6 @@ function openLesson(schoolTitle, moduleTitle) {
   Close Lesson
 </button>
 
+
   lessonViewer.scrollIntoView({ behavior: "smooth" });
 }
