@@ -676,7 +676,10 @@ function openLesson(schoolTitle, moduleTitle) {
     }
   };
 
-  if (schoolTitle !== "AI Fundamentals") {
+if (
+  schoolTitle !== "AI Fundamentals" &&
+  schoolTitle !== "AI Tools & Prompt Engineering"
+) {
     lessonViewer.innerHTML = `
       <h2>${schoolTitle}</h2>
       <p>This learning school is currently being developed.</p>
