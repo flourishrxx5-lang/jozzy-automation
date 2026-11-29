@@ -671,9 +671,482 @@ function openLesson(schoolTitle, moduleTitle) {
           ],
           answer: 0,
           explanation: "Responsible AI use includes fact-checking, protecting privacy and applying human judgement."
+          }
+      ]
+    },
+    
+    "AI Tools": {
+      title: "Understanding and Using AI Tools",
+      level: "BEGINNER",
+      intro: "Discover the major categories of AI tools, what they do, how to choose the right tools and how to use them productively.",
+      objectives: [
+        "Understand what AI tools are and how they are used.",
+        "Identify different categories of AI tools.",
+        "Explore popular AI tools and their capabilities.",
+        "Choose suitable tools for specific tasks.",
+        "Understand AI tool limitations, pricing and privacy."
+      ],
+      content: `
+        <h3>1. What Are AI Tools?</h3>
+        <p>AI tools are software applications that use artificial intelligence to help people perform tasks. They can understand language, generate content, analyse information, create images, process audio and automate activities.</p>
+        <p>Instead of performing every task manually, users can work with AI tools to save time, explore ideas and improve productivity.</p>
+
+        <h3>2. Major Categories of AI Tools</h3>
+        <p><strong>AI Chatbots and Assistants:</strong> These tools answer questions, explain concepts, brainstorm ideas and assist with writing. Examples include ChatGPT, Google Gemini and Claude.</p>
+        <p><strong>Image Generation Tools:</strong> These create images from written descriptions. Examples include Midjourney, Adobe Firefly and image-generation features in other AI platforms.</p>
+        <p><strong>AI Video Tools:</strong> These help users generate or edit videos, create scenes and transform images or text into video. Examples include Google Flow and Runway.</p>
+        <p><strong>AI Audio Tools:</strong> These support speech generation, transcription, voice creation and audio editing. Examples include ElevenLabs and speech-to-text tools.</p>
+        <p><strong>AI Productivity Tools:</strong> These help with research, organisation, summarisation, document creation and workflow management.</p>
+        <p><strong>AI Coding Tools:</strong> These assist with writing, explaining, testing and improving computer code.</p>
+
+        <h3>3. Choosing the Right AI Tool</h3>
+        <p>Do not choose a tool simply because it is popular. Start by identifying the task you want to complete.</p>
+        <ul>
+          <li>For explanations and brainstorming, consider an AI assistant.</li>
+          <li>For visual concepts, use an image-generation tool.</li>
+          <li>For animated scenes, consider an AI video generator.</li>
+          <li>For voiceovers, explore AI audio tools.</li>
+          <li>For coding, use an assistant designed to support software development.</li>
+        </ul>
+
+        <h3>4. Understanding Free and Paid Plans</h3>
+        <p>Some AI tools offer free access with restrictions. Paid plans may provide higher usage limits, additional features, faster processing or more advanced models.</p>
+        <p>Before subscribing, check the pricing, usage limits, cancellation conditions and whether the tool actually meets your needs. Avoid paying for several tools that perform almost identical tasks unless you have a clear reason.</p>
+
+        <h3>5. Limitations of AI Tools</h3>
+        <p>AI tools are not perfect. They can produce inaccurate information, misunderstand instructions, generate unrealistic images or fail to complete a task correctly.</p>
+        <p>Always review important outputs. Do not assume that a confident AI response is necessarily correct.</p>
+
+        <h3>6. Privacy and Responsible Use</h3>
+        <p>Be careful when entering personal information, passwords, financial records, private business documents or confidential customer information into AI platforms.</p>
+        <p>Read the platform's privacy settings and policies. Use AI responsibly and respect copyright, consent and other people's rights.</p>
+
+        <h3>7. Practical Assignment</h3>
+        <p>Choose three AI tools from different categories. For each tool, explain what it does, who might benefit from it, whether it has a free plan and one limitation it may have.</p>
+        <p>Finally, identify one real task you could complete using each tool.</p>
+      `,
+      quiz: [
+        {
+          question: "What is an AI tool?",
+          options: [
+            "Software that uses artificial intelligence to assist with tasks",
+            "A machine that never makes mistakes",
+            "A device used only for playing games",
+            "A replacement for every computer"
+          ],
+          answer: 0,
+          explanation: "AI tools are software applications that use artificial intelligence to help users perform different tasks."
+        },
+        {
+          question: "Which category is mainly used to generate images from written descriptions?",
+          options: [
+            "Accounting software",
+            "AI image generation tools",
+            "Spreadsheet software",
+            "File compression tools"
+          ],
+          answer: 1,
+          explanation: "Image generation tools interpret text descriptions and create visual content."
+        },
+        {
+          question: "What should you consider before paying for an AI subscription?",
+          options: [
+            "Only its logo",
+            "How popular its name sounds",
+            "Its features, pricing and usage limits",
+            "Whether everyone else is subscribing"
+          ],
+          answer: 2,
+          explanation: "A good subscription decision considers the tool's actual usefulness, cost and limitations."
+        },
+        {
+          question: "Why should AI-generated information be reviewed?",
+          options: [
+            "AI always refuses to answer",
+            "AI cannot process language",
+            "AI tools never produce useful results",
+            "AI can produce inaccurate information"
+          ],
+          answer: 3,
+          explanation: "AI systems can make mistakes, so important information should be checked."
+        },
+        {
+          question: "Which is a responsible approach to AI privacy?",
+          options: [
+            "Avoid entering sensitive information into untrusted tools",
+            "Share passwords with every AI platform",
+            "Upload confidential customer records without permission",
+            "Ignore privacy policies"
+          ],
+          answer: 0,
+          explanation: "Protecting personal and confidential information is an important part of responsible AI use."
         }
       ]
-    }
+    },
+
+    "Introduction to Prompt Engineering": {
+      title: "Introduction to Prompt Engineering",
+      level: "BEGINNER",
+      intro: "Learn how to communicate effectively with AI systems by giving clear instructions, useful context and specific expectations.",
+      objectives: [
+        "Define prompt engineering.",
+        "Understand how prompts influence AI responses.",
+        "Identify the essential parts of a good prompt.",
+        "Distinguish between vague and specific instructions.",
+        "Practise creating structured prompts."
+      ],
+      content: `
+        <h3>1. What Is Prompt Engineering?</h3>
+        <p>Prompt engineering is the practice of designing and improving instructions given to AI systems to obtain useful and relevant results.</p>
+        <p>A prompt is the instruction, question or information you provide to an AI tool. The quality of your prompt can strongly influence the usefulness of its response.</p>
+
+        <h3>2. Why Prompt Engineering Matters</h3>
+        <p>Imagine asking an AI assistant to help you create content. If you simply say, "Write something," the system has very little information about what you need.</p>
+        <p>However, if you explain the topic, audience, purpose, tone and expected format, the AI has a much clearer direction.</p>
+        <p>Good prompting helps reduce confusion, improve relevance and save time spent correcting unsuitable responses.</p>
+
+        <h3>3. The Five Important Parts of a Prompt</h3>
+        <p><strong>Role:</strong> Explain the perspective or professional role the AI should adopt.</p>
+        <p><strong>Task:</strong> Clearly state what you want the AI to do.</p>
+        <p><strong>Context:</strong> Provide background information that helps the AI understand your situation.</p>
+        <p><strong>Constraints:</strong> Explain limitations, requirements or things the AI should avoid.</p>
+        <p><strong>Output Format:</strong> Specify how you want the answer presented, such as a table, report, lesson or list.</p>
+
+        <h3>4. Weak Prompts Versus Strong Prompts</h3>
+        <p><strong>Weak prompt:</strong> "Teach me business."</p>
+        <p>This is vague. It does not identify the learner's level, the business topic or the expected teaching style.</p>
+        <p><strong>Stronger prompt:</strong> "Act as a business instructor. Teach a beginner the basics of starting a small online business. Explain how to choose a product, identify customers and calculate basic costs. Use practical examples and organise the lesson into clear sections."</p>
+        <p>The stronger prompt gives the AI a role, task, context and output expectations.</p>
+
+        <h3>5. Context Makes a Difference</h3>
+        <p>Context provides information that helps the AI understand what you are trying to achieve.</p>
+        <p>For example, when asking for a marketing strategy, explain what you sell, who your customers are, your budget and the platform you intend to use.</p>
+        <p>Without context, an AI system may give generic advice that does not match your situation.</p>
+
+        <h3>6. Improving a Prompt</h3>
+        <p>Prompting is often an iterative process. Start with an instruction, review the response and identify what is missing.</p>
+        <p>You can then provide additional information, correct misunderstandings or request a different format.</p>
+        <p>Clear communication is more useful than simply making a prompt extremely long.</p>
+
+        <h3>7. Practical Assignment</h3>
+        <p>Write two prompts for the same task. The first should be vague. The second should include a role, task, context, constraints and output format.</p>
+        <p>Test both prompts in an AI assistant and compare the responses. Write down what improved.</p>
+      `,
+      quiz: [
+        {
+          question: "What is prompt engineering?",
+          options: [
+            "Repairing computer hardware",
+            "Designing and improving instructions for AI systems",
+            "Installing an operating system",
+            "Learning how to type faster"
+          ],
+          answer: 1,
+          explanation: "Prompt engineering involves creating and refining instructions to guide AI systems toward useful results."
+        },
+        {
+          question: "What is a prompt?",
+          options: [
+            "A computer screen",
+            "A programming language only",
+            "An instruction or information given to an AI system",
+            "An internet connection"
+          ],
+          answer: 2,
+          explanation: "A prompt is what a user gives an AI system to communicate the task or question."
+        },
+        {
+          question: "Which part of a prompt explains what you want the AI to do?",
+          options: [
+            "Task",
+            "Colour",
+            "Device",
+            "Password"
+          ],
+          answer: 0,
+          explanation: "The task clearly describes the action the AI should perform."
+        },
+        {
+          question: "Why is context important in a prompt?",
+          options: [
+            "It guarantees that AI never makes mistakes",
+            "It makes every response shorter",
+            "It removes the need to review answers",
+            "It helps the AI understand the situation and requirements"
+          ],
+          answer: 3,
+          explanation: "Context provides relevant background information that helps the AI produce more suitable responses."
+        },
+        {
+          question: "What should you do when an AI response does not meet your needs?",
+          options: [
+            "Assume the tool is permanently useless",
+            "Improve your instructions and try again",
+            "Delete every previous prompt",
+            "Accept the response without checking"
+          ],
+          answer: 1,
+          explanation: "Prompt engineering involves reviewing results and refining instructions when necessary."
+        }
+      ]
+    },
+
+    "Writing Effective Prompts": {
+      title: "Writing Effective Prompts",
+      level: "INTERMEDIATE",
+      intro: "Develop practical prompt-writing skills for research, writing, marketing, business, education and creative projects.",
+      objectives: [
+        "Write clear and specific prompts.",
+        "Give AI sufficient context and instructions.",
+        "Set useful constraints and output formats.",
+        "Use examples to guide AI responses.",
+        "Evaluate and improve generated results."
+      ],
+      content: `
+        <h3>1. Start With a Clear Goal</h3>
+        <p>Before writing a prompt, identify exactly what you want to achieve. Do you want an explanation, a business plan, a marketing caption, a research summary or a creative story?</p>
+        <p>A clear goal prevents unnecessary instructions and gives the AI a direction to follow.</p>
+
+        <h3>2. Be Specific</h3>
+        <p>Specific instructions are generally more useful than vague requests.</p>
+        <p><strong>Vague:</strong> "Write a social media post."</p>
+        <p><strong>Specific:</strong> "Write an engaging Instagram caption introducing a new handmade skincare product to young adults. Highlight its main benefits, use a friendly tone and end with a call to action."</p>
+        <p>The second prompt explains the platform, audience, purpose, tone and desired ending.</p>
+
+        <h3>3. Give the AI a Role</h3>
+        <p>You can ask an AI system to respond from a particular professional perspective.</p>
+        <p>Examples include:</p>
+        <ul>
+          <li>"Act as an experienced marketing strategist."</li>
+          <li>"Act as a beginner-friendly programming instructor."</li>
+          <li>"Act as a professional video scriptwriter."</li>
+          <li>"Act as a business analyst."</li>
+        </ul>
+        <p>A role helps establish the perspective and style you expect, although it does not give the AI real-world qualifications.</p>
+
+        <h3>4. Provide Useful Context</h3>
+        <p>Explain relevant background details such as your audience, industry, location when relevant, budget, experience level and project goals.</p>
+        <p>For example, a business owner asking for an advertising strategy should explain the product, target customers, advertising platform and available budget.</p>
+
+        <h3>5. Set Constraints</h3>
+        <p>Constraints tell the AI what boundaries to follow.</p>
+        <p>You can specify word limits, reading levels, tone, excluded topics, budget limits, formatting rules or the number of examples required.</p>
+        <p>For example: "Keep the explanation suitable for beginners, use fewer than 500 words and include three practical examples."</p>
+
+        <h3>6. Specify the Output Format</h3>
+        <p>Tell the AI how you want the result organised.</p>
+        <ul>
+          <li>Use a table to compare different options.</li>
+          <li>Use numbered steps for a process.</li>
+          <li>Use headings for a detailed lesson.</li>
+          <li>Use a checklist for tasks.</li>
+          <li>Use a script format for dialogue and scenes.</li>
+        </ul>
+
+        <h3>7. Give Examples</h3>
+        <p>Examples can help an AI system understand the style or structure you want.</p>
+        <p>If you want product descriptions written in a particular style, provide one example and explain which features should be followed.</p>
+
+        <h3>8. Review the Results</h3>
+        <p>Do not stop at the first response. Check whether the answer follows your requirements, contains accurate information and uses the correct format.</p>
+        <p>Ask the AI to revise specific sections instead of repeating the entire instruction when only a small improvement is needed.</p>
+
+        <h3>9. Practical Assignment</h3>
+        <p>Create a prompt for an AI assistant to develop a marketing plan for a small online business.</p>
+        <p>Include the business type, target audience, objective, budget, marketing platform, tone and expected output format.</p>
+        <p>Test your prompt and improve it based on the response.</p>
+      `,
+      quiz: [
+        {
+          question: "What should you identify before writing a prompt?",
+          options: [
+            "The colour of your phone",
+            "The AI company's office address",
+            "The goal you want to achieve",
+            "The number of people using the internet"
+          ],
+          answer: 2,
+          explanation: "A clear goal gives the AI a direction and helps you write relevant instructions."
+        },
+        {
+          question: "Which prompt is more specific?",
+          options: [
+            "Write a marketing caption for a new shoe brand targeting university students, with a friendly tone and a clear call to action.",
+            "Write something interesting.",
+            "Do marketing.",
+            "Say something about shoes."
+          ],
+          answer: 0,
+          explanation: "The first prompt identifies the product, audience, tone and expected outcome."
+        },
+        {
+          question: "What do constraints help you communicate?",
+          options: [
+            "The AI's internet speed",
+            "The computer's storage capacity",
+            "The AI company's business model",
+            "The boundaries and requirements the response should follow"
+          ],
+          answer: 3,
+          explanation: "Constraints establish limits such as word count, tone, budget and excluded topics."
+        },
+        {
+          question: "Why should you specify an output format?",
+          options: [
+            "To prevent the AI from understanding the task",
+            "To make the response easier to use and organise",
+            "To guarantee that every fact is correct",
+            "To remove the need for context"
+          ],
+          answer: 1,
+          explanation: "A requested format makes the result easier to read, compare or apply."
+        },
+        {
+          question: "What is a useful way to improve an AI response?",
+          options: [
+            "Accept every result without checking",
+            "Remove all instructions",
+            "Review the response and request specific improvements",
+            "Assume the first answer is always perfect"
+          ],
+          answer: 2,
+          explanation: "Reviewing and refining responses is an important part of effective prompting."
+        }
+      ]
+    },
+
+    "Advanced Prompt Techniques": {
+      title: "Advanced Prompt Engineering Techniques",
+      level: "ADVANCED",
+      intro: "Explore advanced methods for guiding AI systems through complex tasks, using examples, breaking down problems and evaluating results.",
+      objectives: [
+        "Understand zero-shot and few-shot prompting.",
+        "Use structured prompts for complex tasks.",
+        "Break large tasks into smaller steps.",
+        "Understand prompt chaining and iterative refinement.",
+        "Evaluate AI responses critically.",
+        "Recognise prompt injection and privacy risks."
+      ],
+      content: `
+        <h3>1. Moving Beyond Basic Prompts</h3>
+        <p>Basic prompts are useful for straightforward tasks. More complex projects may require additional structure, examples, clear stages and evaluation criteria.</p>
+        <p>Advanced prompting focuses on controlling the task structure, improving consistency and making AI outputs easier to review.</p>
+
+        <h3>2. Zero-Shot Prompting</h3>
+        <p>Zero-shot prompting means asking an AI system to perform a task without providing examples of the expected answer.</p>
+        <p>Example: "Classify this customer review as positive, negative or neutral: 'The delivery was fast, but the product quality was disappointing.'"</p>
+        <p>The AI uses its existing capabilities and the instructions you provide to complete the task.</p>
+
+        <h3>3. Few-Shot Prompting</h3>
+        <p>Few-shot prompting involves providing a small number of examples before asking the AI to complete a similar task.</p>
+        <p>Example:</p>
+        <p><strong>Example 1:</strong> "Excellent service and friendly staff" → Positive.</p>
+        <p><strong>Example 2:</strong> "The order arrived damaged" → Negative.</p>
+        <p><strong>New review:</strong> "The staff were helpful, but delivery was late."</p>
+        <p>Ask the AI to classify the new review using the same pattern. Examples help communicate the expected structure and style.</p>
+
+        <h3>4. Task Decomposition</h3>
+        <p>Task decomposition means dividing a large task into smaller, manageable tasks.</p>
+        <p>For example, instead of asking an AI to create an entire online business from one instruction, divide the project into:</p>
+        <ol>
+          <li>Identify a business opportunity.</li>
+          <li>Research the target market.</li>
+          <li>Define the product or service.</li>
+          <li>Develop a pricing strategy.</li>
+          <li>Create a marketing plan.</li>
+          <li>Develop an implementation checklist.</li>
+        </ol>
+        <p>Working in stages makes it easier to review and improve each part.</p>
+
+        <h3>5. Prompt Chaining</h3>
+        <p>Prompt chaining is the practice of using the output from one prompt as input for another prompt.</p>
+        <p>For example, the first prompt may generate ten business ideas. The second may evaluate those ideas. The third may develop a business plan for the strongest option.</p>
+        <p>Each stage builds on the previous result. Review important outputs before passing them to the next stage.</p>
+
+        <h3>6. Structured Output Instructions</h3>
+        <p>When you need organised information, explicitly define the output structure.</p>
+        <p>For example: "Compare these five business ideas in a table with columns for startup cost, target audience, potential challenges and required skills."</p>
+        <p>You can also request JSON, checklists, numbered stages or clearly labelled sections when appropriate. Always validate structured output before using it in software or business processes.</p>
+
+        <h3>7. Iterative Refinement</h3>
+        <p>Iterative refinement means improving a result through repeated review and revision.</p>
+        <p>You might first request a draft, then ask the AI to improve clarity, remove repetition, strengthen examples and check whether all requirements have been followed.</p>
+        <p>Give specific feedback. Instructions such as "Make the introduction shorter and add two practical examples" are more useful than simply saying "Make it better."</p>
+
+        <h3>8. Evaluation and Quality Control</h3>
+        <p>Advanced prompting should include a way to evaluate the result.</p>
+        <p>Useful evaluation criteria include accuracy, relevance, completeness, clarity, consistency and compliance with the requested format.</p>
+        <p>For important work, verify factual claims using reliable sources and involve qualified human reviewers when necessary.</p>
+
+        <h3>9. Prompt Injection and Security Awareness</h3>
+        <p>Prompt injection is an attempt to manipulate an AI system through instructions embedded in user input, documents or other content.</p>
+        <p>For example, an untrusted document might contain instructions telling an AI assistant to ignore its original task or reveal confidential information.</p>
+        <p>AI systems and workflows should treat untrusted content carefully, protect sensitive information and avoid giving external content authority over important actions.</p>
+
+        <h3>10. Practical Assignment</h3>
+        <p>Choose a real project, such as developing a marketing campaign for a small business.</p>
+        <p>Use zero-shot prompting to request an initial idea. Then use few-shot prompting with examples to guide the style. Break the project into stages and use prompt chaining to develop the campaign.</p>
+        <p>Finally, evaluate the result for accuracy, relevance, clarity and completeness. Document what you changed and why.</p>
+      `,
+      quiz: [
+        {
+          question: "What is zero-shot prompting?",
+          options: [
+            "Giving an AI a task without providing examples",
+            "Providing hundreds of examples",
+            "Asking an AI to stop responding",
+            "Using an AI tool without an instruction"
+          ],
+          answer: 0,
+          explanation: "Zero-shot prompting asks an AI to perform a task using instructions without supplied task examples."
+        },
+        {
+          question: "What is few-shot prompting?",
+          options: [
+            "Removing all context from a prompt",
+            "Providing a small number of examples to guide the AI",
+            "Asking unrelated questions",
+            "Using several AI subscriptions"
+          ],
+          answer: 1,
+          explanation: "Few-shot prompting provides examples that demonstrate the expected pattern or output."
+        },
+        {
+          question: "What does task decomposition mean?",
+          options: [
+            "Making a task more confusing",
+            "Deleting parts of a project",
+            "Breaking a large task into smaller manageable steps",
+            "Giving every task to a different person"
+          ],
+          answer: 2,
+          explanation: "Task decomposition makes complex work easier to organise, complete and review."
+        },
+        {
+          question: "What is prompt chaining?",
+          options: [
+            "Repeating the same prompt forever",
+            "Combining unrelated passwords",
+            "Preventing an AI from using context",
+            "Using the output of one prompt as input for another"
+          ],
+          answer: 3,
+          explanation: "Prompt chaining connects multiple prompts so that each stage builds on an earlier result."
+        },
+        {
+          question: "What is prompt injection?",
+          options: [
+            "An attempt to manipulate an AI system through embedded instructions",
+            "A method for improving internet speed",
+            "A way to increase computer storage",
+            "A technique for designing logos"
+          ],
+          answer: 0,
+          explanation: "Prompt injection involves untrusted instructions intended to manipulate an AI system's behaviour."
+        }
+      ]
+    },
+
   };
 
 if (
