@@ -111,6 +111,14 @@ document.querySelectorAll(".module-link").forEach(button => {
   });
 });
   
+// JOZZY AUTOMATION LESSON VIEWER
+const lessonViewer = document.createElement("section");
+lessonViewer.id = "lessonViewer";
+lessonViewer.className = "card";
+lessonViewer.hidden = true;
+
+schoolGrid.after(lessonViewer);
+
 function openLesson(schoolTitle, moduleTitle) {
   lessonViewer.hidden = false;
 
