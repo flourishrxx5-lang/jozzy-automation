@@ -460,3 +460,27 @@ function openLesson(schoolTitle, moduleTitle) {
 
   lessonViewer.scrollIntoView({ behavior: "smooth" });
 }
+const completedLessons = JSON.parse(
+  localStorage.getItem("jozzyCompletedLessons") || "[]"
+);
+
+const lessonKey = `${schoolTitle}::${moduleTitle}`;
+
+const completeButton = document.createElement("button");
+
+completeButton.textContent = completedLessons.includes(lessonKey)
+  ? "✓ Completed"
+  : "Mark as Completed";
+
+completeButton.addEventListener("click", () => {
+  if (!completedLessons.includes(lessonKey)) {
+    completedLessons.push(lessonKey);
+    localStorage.setItem(
+      "jozzyCompletedLessons",
+      JSON.stringify(completedLessons)
+    );
+    completeButton.textContent = "✓ Completed";
+  }
+});
+
+lessonViewer.appendChild(completeButton);
