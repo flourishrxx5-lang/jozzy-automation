@@ -725,7 +725,7 @@ function openLesson(schoolTitle, moduleTitle) {
         <p>Choose three AI tools from different categories. For each tool, explain what it does, who might benefit from it, whether it has a free plan and one limitation it may have.</p>
         <p>Finally, identify one real task you could complete using each tool.</p>
       `,
-      quiz: [
+    questions: [
         {
           question: "What is an AI tool?",
           options: [
@@ -832,7 +832,7 @@ function openLesson(schoolTitle, moduleTitle) {
         <p>Write two prompts for the same task. The first should be vague. The second should include a role, task, context, constraints and output format.</p>
         <p>Test both prompts in an AI assistant and compare the responses. Write down what improved.</p>
       `,
-      quiz: [
+      questions: [
         {
           question: "What is prompt engineering?",
           options: [
@@ -956,7 +956,7 @@ function openLesson(schoolTitle, moduleTitle) {
         <p>Include the business type, target audience, objective, budget, marketing platform, tone and expected output format.</p>
         <p>Test your prompt and improve it based on the response.</p>
       `,
-      quiz: [
+      questions: [
         {
           question: "What should you identify before writing a prompt?",
           options: [
@@ -1088,7 +1088,7 @@ function openLesson(schoolTitle, moduleTitle) {
         <p>Use zero-shot prompting to request an initial idea. Then use few-shot prompting with examples to guide the style. Break the project into stages and use prompt chaining to develop the campaign.</p>
         <p>Finally, evaluate the result for accuracy, relevance, clarity and completeness. Document what you changed and why.</p>
       `,
-      quiz: [
+      questions: [
         {
           question: "What is zero-shot prompting?",
           options: [
