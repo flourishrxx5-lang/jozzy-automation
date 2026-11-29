@@ -227,6 +227,7 @@ lessonViewer.hidden = true;
 
 schoolGrid.after(lessonViewer);
 
+
 function openLesson(schoolTitle, moduleTitle) {
   lessonViewer.hidden = false;
 
@@ -284,215 +285,404 @@ function openLesson(schoolTitle, moduleTitle) {
         <h3>📝 Practical Assignment</h3>
         <p>Choose a small business you understand. Write down five ways AI could help that business save time or serve customers better.</p>
       `,
-      question: "What is the main purpose of Artificial Intelligence?",
-      options: [
-        "To help computer systems perform intelligent tasks",
-        "To replace every human being",
-        "To make computers work without electricity"
-      ],
-      answer: 0,
-      explanation: "Correct! AI enables computer systems to perform tasks such as understanding language, recognising patterns and generating content."
+      questions: [
+        {
+          question: "What is the main purpose of Artificial Intelligence?",
+          options: [
+            "To help computer systems perform intelligent tasks",
+            "To replace every human being",
+            "To make computers work without electricity"
+          ],
+          answer: 0,
+          explanation: "AI enables computer systems to perform tasks such as understanding language, recognising patterns and generating content."
+        }
+      ]
     },
 
-    "AI Tools": {
-      title: "Exploring Artificial Intelligence Tools",
+    "Introduction to Artificial Intelligence": {
+      title: "Introduction to Artificial Intelligence",
       level: "BEGINNER",
-      intro: "Discover the different categories of AI tools and learn how to choose the right tool for a task.",
+      intro: "Build a strong foundation by learning the meaning, history, types and major capabilities of artificial intelligence.",
       objectives: [
-        "Understand what an AI tool is.",
-        "Identify different categories of AI tools.",
-        "Match tools to practical tasks.",
-        "Choose tools based on your needs."
+        "Define artificial intelligence.",
+        "Understand the difference between AI and traditional software.",
+        "Identify major categories of AI.",
+        "Understand the history and development of AI.",
+        "Recognise the strengths and limitations of AI."
       ],
       content: `
-        <div style="background:#e0f2fe;color:#164e63;padding:22px;border-radius:16px;">
-          <h3>🛠️ What Are AI Tools?</h3>
-          <p>AI tools are applications and software that use artificial intelligence to help people complete tasks.</p>
-          <p>They can assist with writing, research, image creation, video production, audio generation, coding and business automation.</p>
+        <h3>1. What Exactly Is AI?</h3>
+        <p>Artificial Intelligence is a field of computer science focused on creating systems that can perform tasks associated with human intelligence.</p>
+        <p>These tasks include learning from information, recognising patterns, understanding language, solving problems and making predictions.</p>
+
+        <div style="background:#eef2ff;color:#172554;padding:20px;border-radius:16px;">
+          <h3>Think of it this way</h3>
+          <p>A normal calculator follows instructions to calculate numbers. An AI system may analyse thousands of examples to recognise patterns, classify information or generate a response.</p>
         </div>
 
-        <h3>🧰 Major Categories of AI Tools</h3>
+        <h3>2. A Brief History of AI</h3>
+        <ul>
+          <li><strong>1950:</strong> Alan Turing published influential work about machine intelligence and proposed what became known as the Turing Test.</li>
+          <li><strong>1956:</strong> The Dartmouth research project helped establish artificial intelligence as a formal field of study.</li>
+          <li><strong>1980s:</strong> Expert systems became popular for applying specialised knowledge to specific problems.</li>
+          <li><strong>2010s:</strong> Advances in machine learning, deep learning and computing led to major improvements in AI.</li>
+          <li><strong>2020s:</strong> Generative AI became widely accessible for writing, images, audio, video and coding.</li>
+        </ul>
 
-        <div style="background:#eef2ff;color:#172554;padding:18px;border-radius:15px;margin:12px 0;">
-          <h3>💬 1. AI Writing Assistants</h3>
-          <p>Help generate ideas, explain concepts, draft articles, write scripts and organise information.</p>
-          <p><strong>Example:</strong> ChatGPT.</p>
+        <h3>3. Main Categories of AI</h3>
+        <div style="background:#e0f2fe;color:#164e63;padding:18px;border-radius:15px;margin:12px 0;">
+          <h4>Narrow AI (ANI)</h4>
+          <p>AI designed to perform specific tasks. Examples include recommendation systems, voice assistants and image recognition.</p>
+          <p><strong>Important:</strong> Nearly all AI systems currently used in everyday life belong to this category.</p>
         </div>
 
         <div style="background:#f5f3ff;color:#3b0764;padding:18px;border-radius:15px;margin:12px 0;">
-          <h3>🎨 2. AI Image Generators</h3>
-          <p>Create illustrations, product images, character designs and visual concepts from instructions.</p>
-          <p><strong>Examples:</strong> Adobe Firefly and image-generation tools.</p>
-        </div>
-
-        <div style="background:#ecfdf5;color:#14532d;padding:18px;border-radius:15px;margin:12px 0;">
-          <h3>🎬 3. AI Video Tools</h3>
-          <p>Help create video clips, animate images and develop visual content.</p>
-          <p><strong>Examples:</strong> Google Flow and other AI video generators.</p>
+          <h4>Artificial General Intelligence (AGI)</h4>
+          <p>A proposed form of AI that could learn and perform a broad range of intellectual tasks at a human-like level. It has not been established as an achieved technology.</p>
         </div>
 
         <div style="background:#fff7ed;color:#431407;padding:18px;border-radius:15px;margin:12px 0;">
-          <h3>🎙️ 4. AI Audio Tools</h3>
-          <p>Assist with speech generation, transcription, audio cleanup and sound production.</p>
+          <h4>Artificial Superintelligence (ASI)</h4>
+          <p>A hypothetical form of intelligence that would greatly exceed human intellectual abilities across many fields. It remains theoretical.</p>
         </div>
 
-        <div style="background:#fdf2f8;color:#831843;padding:18px;border-radius:15px;margin:12px 0;">
-          <h3>⚡ 5. AI Automation Tools</h3>
-          <p>Connect applications and automate repetitive workflows, reducing manual work.</p>
-        </div>
+        <h3>4. AI Compared with Traditional Software</h3>
+        <p>Traditional software generally follows rules and instructions written by developers. Machine-learning systems can learn patterns from examples and use those patterns to make predictions or decisions.</p>
+        <p>For example, a traditional program might follow a fixed rule to calculate a discount. An AI recommendation system might analyse customer behaviour to predict which products someone may like.</p>
 
-        <h3>🎯 How to Choose the Right Tool</h3>
-        <ol>
-          <li>Identify the task you want to complete.</li>
-          <li>Find a tool designed for that task.</li>
-          <li>Compare its features, pricing and limitations.</li>
-          <li>Test it with a small project.</li>
-          <li>Check the quality of its results before using them.</li>
-        </ol>
+        <h3>5. What AI Can and Cannot Do</h3>
+        <p><strong>AI can:</strong></p>
+        <ul>
+          <li>Analyse large amounts of information.</li>
+          <li>Generate text, images, audio and other content.</li>
+          <li>Identify patterns in data.</li>
+          <li>Assist with research, planning and problem-solving.</li>
+        </ul>
+        <p><strong>AI limitations:</strong></p>
+        <ul>
+          <li>It can produce incorrect information.</li>
+          <li>It can reflect biases in its training data.</li>
+          <li>It may misunderstand unclear instructions.</li>
+          <li>It does not automatically understand the world as humans do.</li>
+        </ul>
 
         <div style="background:#102d27;color:white;padding:20px;border-radius:16px;">
           <h3>📝 Practical Assignment</h3>
-          <p>Imagine you want to create a short educational YouTube video.</p>
-          <p>Identify one tool for writing the script, one for creating images, one for generating video and one for editing.</p>
-          <p>Explain why you selected each tool.</p>
+          <p>Identify five AI applications you encounter in everyday life. For each one, explain what task it performs and how it helps people.</p>
         </div>
       `,
-      question: "Which category of AI tool is primarily used to generate images from text instructions?",
-      options: [
-        "AI audio tools",
-        "AI image generators",
-        "AI spreadsheet tools"
-      ],
-      answer: 1,
-      explanation: "Correct! AI image generators turn written descriptions into visual content such as illustrations, characters and scenes."
+      questions: [
+        {
+          question: "What does Artificial Intelligence mainly focus on?",
+          options: [
+            "Creating systems that perform tasks associated with intelligence",
+            "Manufacturing computer screens",
+            "Replacing all forms of electricity"
+          ],
+          answer: 0,
+          explanation: "AI focuses on building systems that can perform tasks such as learning, recognising patterns and solving problems."
+        },
+        {
+          question: "When was the Dartmouth research project that helped establish AI as a formal field held?",
+          options: ["1940", "1956", "2005"],
+          answer: 1,
+          explanation: "The 1956 Dartmouth project helped establish artificial intelligence as a formal research field."
+        },
+        {
+          question: "Which category describes most AI applications currently used in everyday life?",
+          options: [
+            "Artificial Superintelligence",
+            "Artificial General Intelligence",
+            "Narrow Artificial Intelligence"
+          ],
+          answer: 2,
+          explanation: "Narrow AI is designed for specific tasks and includes common systems such as recommendation engines and voice assistants."
+        },
+        {
+          question: "What is one important difference between traditional rule-based software and machine learning?",
+          options: [
+            "Machine learning can identify patterns from examples",
+            "Traditional software never uses instructions",
+            "Machine learning does not need data"
+          ],
+          answer: 0,
+          explanation: "Machine-learning systems use data to learn patterns that help them make predictions or classifications."
+        },
+        {
+          question: "Which statement about AI is correct?",
+          options: [
+            "AI always produces correct information",
+            "AI can make mistakes and requires human review",
+            "AI understands everything exactly like a human"
+          ],
+          answer: 1,
+          explanation: "AI can produce inaccurate or biased results. Important information should always be checked."
+        }
+      ]
     },
 
-    "Prompt Engineering": {
-      title: "Mastering Prompt Engineering",
-      level: "BEGINNER TO INTERMEDIATE",
-      intro: "Learn how to communicate with AI systems using clear, detailed and effective instructions.",
+    "How AI Works": {
+      title: "How Artificial Intelligence Works",
+      level: "BEGINNER",
+      intro: "Understand data, algorithms, machine learning, neural networks and generative AI through simple explanations and examples.",
       objectives: [
-        "Understand what a prompt is.",
-        "Identify the parts of a strong prompt.",
-        "Write specific instructions for AI.",
-        "Improve weak prompts through revision."
+        "Explain the role of data in AI.",
+        "Understand algorithms and models.",
+        "Describe the basic machine-learning process.",
+        "Understand neural networks and deep learning.",
+        "Explain how generative AI produces content."
       ],
       content: `
-        <div style="background:#f5f3ff;color:#3b0764;padding:22px;border-radius:16px;">
-          <h3>✍️ What Is Prompt Engineering?</h3>
-          <p>Prompt engineering is the process of designing and improving instructions given to an AI system to get more useful results.</p>
-          <p>A prompt can be a question, command, description or detailed set of instructions.</p>
+        <h3>1. The Foundation: Data</h3>
+        <p>Data is information that a computer system can process. It may include text, numbers, photographs, sound recordings, videos or measurements.</p>
+        <p>AI systems use data to identify patterns and learn relationships that help them perform tasks.</p>
+
+        <div style="background:#eef2ff;color:#172554;padding:20px;border-radius:16px;">
+          <h3>Example: Teaching AI to Recognise Cats</h3>
+          <p>Imagine giving a computer thousands of labelled photographs of cats and other animals.</p>
+          <p>The system analyses visual patterns such as shapes, ears, eyes and other features. It learns to recognise patterns associated with cats.</p>
+          <p>When shown a new photograph, it can estimate whether the image contains a cat.</p>
         </div>
 
-        <h3>🧩 Five Parts of a Strong Prompt</h3>
+        <h3>2. What Is an Algorithm?</h3>
+        <p>An algorithm is a set of instructions or steps used to solve a problem or complete a task.</p>
+        <p>Algorithms help determine how information is processed. In machine learning, learning algorithms use data to adjust a model so that its predictions improve.</p>
+
+        <h3>3. What Is an AI Model?</h3>
+        <p>An AI model is a system that has learned patterns from data. Once trained, it can use what it has learned to make predictions, classify information or generate outputs.</p>
+        <p>For example, a language model can analyse the words in a prompt and generate a relevant response.</p>
+
+        <h3>4. Understanding Machine Learning</h3>
+        <p>Machine learning is a branch of AI that allows computer systems to learn patterns from data rather than relying only on manually written rules for every situation.</p>
+
+        <div style="background:#101b3c;color:white;padding:20px;border-radius:16px;">
+          <h3>🔄 The Machine-Learning Process</h3>
+          <p><strong>Step 1 — Collect data:</strong> Gather useful examples.</p>
+          <p><strong>Step 2 — Prepare data:</strong> Organise and clean the information.</p>
+          <p><strong>Step 3 — Train a model:</strong> Use a learning algorithm to identify patterns.</p>
+          <p><strong>Step 4 — Evaluate:</strong> Test the model using data it has not learned from.</p>
+          <p><strong>Step 5 — Improve:</strong> Adjust the system when results are not good enough.</p>
+        </div>
+
+        <h3>5. What Is Deep Learning?</h3>
+        <p>Deep learning is a type of machine learning that uses neural networks with multiple processing layers.</p>
+        <p>These networks are inspired in a simplified way by how connected neurons work in the human brain, although computers and biological brains operate very differently.</p>
+
+        <h3>6. What Is Generative AI?</h3>
+        <p>Generative AI refers to AI systems that can produce new content, including text, images, audio, video and computer code.</p>
+        <ul>
+          <li>Language models can generate written responses.</li>
+          <li>Image models can create pictures from descriptions.</li>
+          <li>Audio models can generate speech or music.</li>
+          <li>Video models can generate or transform video content.</li>
+        </ul>
+
+        <h3>7. Why AI Sometimes Makes Mistakes</h3>
+        <p>AI models learn from data and patterns. If the information is incomplete, inaccurate or biased, the output may also be unreliable.</p>
+        <p>Generative AI may produce a convincing answer that contains incorrect facts. This is sometimes called a hallucination.</p>
+
+        <div style="background:#fff7ed;color:#431407;padding:20px;border-radius:16px;">
+          <h3>📝 Practical Assignment</h3>
+          <p>Imagine building an AI system that identifies different fruits.</p>
+          <p>Describe what data you would collect, how you would train the model, how you would test it and how you would improve its accuracy.</p>
+        </div>
+      `,
+      questions: [
+        {
+          question: "What is the role of data in many AI systems?",
+          options: [
+            "It provides information from which systems can learn patterns",
+            "It automatically replaces computer hardware",
+            "It prevents AI from processing information"
+          ],
+          answer: 0,
+          explanation: "Data provides examples and information that machine-learning systems use to identify patterns."
+        },
+        {
+          question: "What is an algorithm?",
+          options: [
+            "A physical computer screen",
+            "A set of instructions or steps for solving a problem",
+            "A type of internet connection"
+          ],
+          answer: 1,
+          explanation: "An algorithm is a set of steps or instructions used to complete a task or solve a problem."
+        },
+        {
+          question: "What is an AI model?",
+          options: [
+            "A computer that never makes mistakes",
+            "A collection of computer cables",
+            "A system that has learned patterns from data"
+          ],
+          answer: 2,
+          explanation: "An AI model learns patterns from data and uses them to make predictions or generate outputs."
+        },
+        {
+          question: "What makes deep learning different from many simpler machine-learning approaches?",
+          options: [
+            "It uses neural networks with multiple processing layers",
+            "It does not use data",
+            "It can only perform calculations"
+          ],
+          answer: 0,
+          explanation: "Deep learning uses neural networks containing multiple layers to learn complex patterns."
+        },
+        {
+          question: "What is generative AI designed to do?",
+          options: [
+            "Only store computer files",
+            "Generate new content such as text, images and audio",
+            "Only calculate electricity bills"
+          ],
+          answer: 1,
+          explanation: "Generative AI can produce new content such as written responses, images, audio, video and code."
+        }
+      ]
+    },
+
+    "Practical Uses of AI": {
+      title: "Practical Uses of Artificial Intelligence",
+      level: "BEGINNER",
+      intro: "Explore how AI is being used in real life, business, education, healthcare, entertainment and creative industries.",
+      objectives: [
+        "Identify important real-world applications of AI.",
+        "Understand how AI supports businesses.",
+        "Explore AI opportunities in creative work.",
+        "Recognise the importance of human supervision.",
+        "Identify a problem that AI could help solve."
+      ],
+      content: `
+        <h3>1. AI in Everyday Life</h3>
+        <p>AI is already part of many everyday activities. It helps organise information, recommend content, recognise speech and assist with digital services.</p>
+        <ul>
+          <li><strong>Smartphones:</strong> Voice assistants, face recognition and predictive text.</li>
+          <li><strong>Entertainment:</strong> Personalised movie, music and video recommendations.</li>
+          <li><strong>Navigation:</strong> Traffic predictions and route suggestions.</li>
+          <li><strong>Shopping:</strong> Product recommendations and customer support.</li>
+        </ul>
+
+        <h3>2. AI in Business</h3>
+        <p>Businesses use AI to improve efficiency, understand customers and support decision-making.</p>
+        <div style="background:#eef2ff;color:#172554;padding:18px;border-radius:15px;">
+          <h4>Example: A Small Fashion Business</h4>
+          <ul>
+            <li>Generate product descriptions.</li>
+            <li>Develop social media content ideas.</li>
+            <li>Draft customer-service responses.</li>
+            <li>Analyse customer feedback.</li>
+            <li>Organise product information.</li>
+          </ul>
+        </div>
+
+        <h3>3. AI in Education</h3>
+        <p>AI can support teachers and students by explaining difficult topics, generating practice questions, translating information and helping organise study plans.</p>
+        <p>Students should still think independently, verify facts and follow their school's academic rules.</p>
+
+        <h3>4. AI in Healthcare</h3>
+        <p>AI can assist healthcare professionals with tasks such as analysing medical images, identifying patterns in health data and supporting administrative work.</p>
+        <p>AI tools do not replace qualified healthcare professionals. Medical decisions require appropriate professional judgement.</p>
+
+        <h3>5. AI in Creative Industries</h3>
+        <ul>
+          <li><strong>Writing:</strong> Brainstorming, outlining and editing.</li>
+          <li><strong>Design:</strong> Generating visual concepts and illustrations.</li>
+          <li><strong>Film:</strong> Developing storyboards and video concepts.</li>
+          <li><strong>Audio:</strong> Transcription, voice generation and audio cleanup.</li>
+          <li><strong>Marketing:</strong> Developing campaign ideas and promotional content.</li>
+        </ul>
+
+        <h3>6. AI in Agriculture and Industry</h3>
+        <p>AI can help analyse crop images, monitor equipment, predict maintenance needs and improve production planning.</p>
+
+        <h3>7. Choosing the Right AI Opportunity</h3>
+        <p>Before using AI, ask yourself:</p>
         <ol>
-          <li><strong>Role:</strong> Tell the AI what role to perform.</li>
-          <li><strong>Task:</strong> Clearly state what you want.</li>
-          <li><strong>Context:</strong> Give relevant background information.</li>
-          <li><strong>Requirements:</strong> Explain the details and restrictions.</li>
-          <li><strong>Format:</strong> Describe how you want the answer presented.</li>
+          <li>What problem am I trying to solve?</li>
+          <li>Can AI genuinely help with this problem?</li>
+          <li>What information will the AI need?</li>
+          <li>How will I check the results?</li>
+          <li>Will using AI save time, improve quality or create value?</li>
         </ol>
 
-        <div style="background:#fff7ed;color:#431407;padding:20px;border-radius:16px;">
-          <h3>❌ Weak Prompt</h3>
-          <p>"Write a story."</p>
-          <p>This gives the AI very little information about the story you want.</p>
-        </div>
-
-        <div style="background:#ecfdf5;color:#14532d;padding:20px;border-radius:16px;">
-          <h3>✅ Improved Prompt</h3>
-          <p>"Act as an experienced African storyteller. Write a suspenseful short story set in a Nigerian village about a young man who discovers a family secret. Use natural dialogue, emotional scenes and a surprising ending. Divide the story into five scenes."</p>
-        </div>
-
-        <h3>🔄 Improve Your Results</h3>
-        <ul>
-          <li>Be specific rather than vague.</li>
-          <li>Provide examples when useful.</li>
-          <li>Break complicated tasks into smaller steps.</li>
-          <li>Review the result and give corrective instructions.</li>
-          <li>Check important facts instead of blindly trusting AI.</li>
-        </ul>
-
-        <div style="background:linear-gradient(135deg,#101b3c,#34216b);color:white;padding:20px;border-radius:16px;">
-          <h3>🎯 Practical Assignment</h3>
-          <p>Write a detailed prompt asking an AI assistant to create a one-week social media content plan for a small Nigerian fashion business.</p>
-          <p>Include its role, task, audience, context, requirements and desired format.</p>
-        </div>
-      `,
-      question: "Which of these is most likely to produce a useful AI response?",
-      options: [
-        "Give no details and hope for the best",
-        "Give clear instructions, context and requirements",
-        "Use as many unrelated words as possible"
-      ],
-      answer: 1,
-      explanation: "Correct! Clear instructions and relevant context help the AI understand what you need and produce a more useful result."
-    },
-
-    "AI Projects": {
-      title: "Building Real Projects with AI",
-      level: "INTERMEDIATE",
-      intro: "Move beyond theory and learn how to combine AI tools to create useful projects.",
-      objectives: [
-        "Identify a problem worth solving.",
-        "Plan an AI-assisted project.",
-        "Choose suitable tools.",
-        "Test and improve a finished project."
-      ],
-      content: `
-        <div style="background:#ecfdf5;color:#14532d;padding:22px;border-radius:16px;">
-          <h3>🚀 From Learning to Building</h3>
-          <p>AI becomes more valuable when you use it to solve real problems.</p>
-          <p>An AI project combines a clear goal, appropriate tools, good instructions and human review to produce a useful result.</p>
-        </div>
-
-        <h3>📋 The Five Project Stages</h3>
-        <div style="background:#101b3c;color:white;padding:20px;border-radius:16px;">
-          <p>🔎 <strong>1. Identify a problem</strong><br>Choose something that needs improvement or a solution.</p>
-          <p>🗺️ <strong>2. Plan the project</strong><br>Define your audience, objectives and expected result.</p>
-          <p>🛠️ <strong>3. Select your tools</strong><br>Choose suitable AI applications for each task.</p>
-          <p>🏗️ <strong>4. Build and test</strong><br>Create your project, review it and correct mistakes.</p>
-          <p>🎉 <strong>5. Present your result</strong><br>Share your work and collect feedback.</p>
-        </div>
-
-        <h3>💡 Project Ideas</h3>
-        <ul>
-          <li>Create an AI-assisted digital marketing plan.</li>
-          <li>Develop a short animated African story.</li>
-          <li>Build a customer-support chatbot prototype.</li>
-          <li>Create an illustrated beginner's guide.</li>
-          <li>Develop a content calendar for a small business.</li>
-        </ul>
-
-        <div style="background:#fff7ed;color:#431407;padding:20px;border-radius:16px;">
-          <h3>🏆 Final Practical Project</h3>
-          <p>Create a small business promotion package using AI.</p>
+        <div style="background:#102d27;color:white;padding:20px;border-radius:16px;">
+          <h3>🏆 Practical Project</h3>
+          <p>Choose a real small business, such as a restaurant, clothing shop, salon or phone-accessories store.</p>
+          <p>Create a simple AI improvement plan containing:</p>
           <ol>
-            <li>Choose a business.</li>
-            <li>Write a description of its target customers.</li>
-            <li>Generate three promotional ideas.</li>
-            <li>Create one promotional image.</li>
-            <li>Write a social media caption.</li>
-            <li>Review and present your final package.</li>
+            <li>A description of the business.</li>
+            <li>Three problems the business faces.</li>
+            <li>Three ways AI could help.</li>
+            <li>The tools you would use.</li>
+            <li>How you would measure whether your ideas worked.</li>
           </ol>
         </div>
+
+        <h3>⚠️ Responsible AI Use</h3>
+        <p>Protect private information, respect copyright, check important facts and be transparent when AI-generated content needs to be disclosed. Always keep human judgement involved in important decisions.</p>
       `,
-      question: "What should you do before selecting AI tools for a project?",
-      options: [
-        "Identify the problem and define the project goal",
-        "Choose the most expensive application",
-        "Start generating random content"
-      ],
-      answer: 0,
-      explanation: "Correct! A clear problem and goal help you choose the right tools and measure whether the project succeeds."
+      questions: [
+        {
+          question: "How can AI help a small fashion business?",
+          options: [
+            "By automatically guaranteeing every product will sell",
+            "By helping create product descriptions and promotional ideas",
+            "By removing the need to understand customers"
+          ],
+          answer: 1,
+          explanation: "AI can help a business create product descriptions, promotional content and customer-service drafts."
+        },
+        {
+          question: "Which is a practical use of AI in education?",
+          options: [
+            "Helping explain difficult topics and create practice questions",
+            "Guaranteeing every student gets perfect grades",
+            "Removing the need for teachers"
+          ],
+          answer: 0,
+          explanation: "AI can support learning by explaining concepts and creating practice materials, but it does not replace teachers or independent thinking."
+        },
+        {
+          question: "How should healthcare professionals use AI?",
+          options: [
+            "As a complete replacement for medical judgement",
+            "Without checking its results",
+            "As a support tool alongside professional judgement"
+          ],
+          answer: 2,
+          explanation: "AI can assist healthcare professionals, but medical decisions require qualified human judgement."
+        },
+        {
+          question: "What should you do before choosing an AI tool for a business problem?",
+          options: [
+            "Buy the most expensive tool immediately",
+            "Identify the problem you want to solve",
+            "Use every available AI application"
+          ],
+          answer: 1,
+          explanation: "Start with the problem. Then choose tools that genuinely help solve it."
+        },
+        {
+          question: "Which is an example of responsible AI use?",
+          options: [
+            "Checking important facts and protecting private information",
+            "Sharing confidential customer information with any AI tool",
+            "Assuming every AI response is correct"
+          ],
+          answer: 0,
+          explanation: "Responsible AI use includes fact-checking, protecting privacy and applying human judgement."
+        }
+      ]
     }
   };
 
-  if (schoolTitle !== "AI & Artificial Intelligence") {
+  if (schoolTitle !== "AI Fundamentals") {
     lessonViewer.innerHTML = `
       <h2>${schoolTitle}</h2>
       <p>This learning school is currently being developed.</p>
-      <button onclick="document.getElementById('lessonViewer').hidden = true">Close Lesson</button>
+      <button onclick="document.getElementById('lessonViewer').hidden = true">
+        Close Lesson
+      </button>
     `;
     lessonViewer.scrollIntoView({ behavior: "smooth" });
     return;
@@ -504,18 +694,30 @@ function openLesson(schoolTitle, moduleTitle) {
     lessonViewer.innerHTML = `
       <h2>Lesson coming soon</h2>
       <p>This lesson is being prepared.</p>
-      <button onclick="document.getElementById('lessonViewer').hidden = true">Close Lesson</button>
+      <button onclick="document.getElementById('lessonViewer').hidden = true">
+        Close Lesson
+      </button>
     `;
     lessonViewer.scrollIntoView({ behavior: "smooth" });
     return;
   }
 
+  const completedLessons = JSON.parse(
+    localStorage.getItem("jozzyCompletedLessons") || "[]"
+  );
+
+  const lessonKey = `${schoolTitle}::${moduleTitle}`;
+
   lessonViewer.innerHTML = `
     <div style="background:linear-gradient(135deg,#101b3c,#34216b);color:white;padding:25px;border-radius:18px;margin-bottom:22px;">
-      <p style="color:#a9b9ff;font-weight:bold;">JOZZY AUTOMATION • ${lesson.level}</p>
+      <p style="color:#a9b9ff;font-weight:bold;">
+        JOZZY AUTOMATION • ${lesson.level}
+      </p>
       <h2 style="font-size:27px;">${lesson.title}</h2>
       <p>${lesson.intro}</p>
-      <span style="background:#6548c8;padding:7px 12px;border-radius:20px;">${moduleTitle}</span>
+      <span style="background:#6548c8;padding:7px 12px;border-radius:20px;">
+        ${moduleTitle}
+      </span>
     </div>
 
     <div style="background:#eef2ff;color:#172554;padding:20px;border-radius:16px;">
@@ -531,63 +733,85 @@ function openLesson(schoolTitle, moduleTitle) {
 
     <div style="background:#172554;color:white;padding:22px;border-radius:16px;margin-top:22px;">
       <h3>🧠 Knowledge Check</h3>
-      <p>${lesson.question}</p>
-      ${lesson.options.map((option, index) => `
-        <button class="quiz-option" data-option="${index}" style="display:block;width:100%;text-align:left;padding:13px;margin:9px 0;border:1px solid #7184bd;border-radius:10px;background:#263c70;color:white;">
-          ${option}
-        </button>
+      <p>Answer the following questions to test your understanding.</p>
+
+      ${lesson.questions.map((question, index) => `
+        <div class="quiz-question" style="margin:20px 0;padding:15px;border:1px solid #7184bd;border-radius:12px;">
+          <p><strong>Question ${index + 1} of ${lesson.questions.length}</strong></p>
+          <p>${question.question}</p>
+
+          ${question.options.map((option, optionIndex) => `
+            <button
+              class="quiz-option"
+              data-question="${index}"
+              data-option="${optionIndex}"
+              style="display:block;width:100%;text-align:left;padding:13px;margin:9px 0;border:1px solid #7184bd;border-radius:10px;background:#263c70;color:white;"
+            >
+              ${option}
+            </button>
+          `).join("")}
+
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </div>
       `).join("")}
-      <p id="quiz-feedback" aria-live="polite"></p>
     </div>
 
-    <button onclick="document.getElementById('lessonViewer').hidden = true" style="margin-top:20px;padding:12px 20px;border-radius:10px;">
+    <button id="completeLessonButton" style="margin-top:20px;padding:13px 20px;border-radius:10px;">
+      ${completedLessons.includes(lessonKey) ? "✓ Completed" : "Mark as Completed"}
+    </button>
+
+    <button onclick="document.getElementById('lessonViewer').hidden = true" style="margin:12px;padding:12px 20px;border-radius:10px;">
       Close Lesson
     </button>
   `;
 
   lessonViewer.querySelectorAll(".quiz-option").forEach(button => {
     button.addEventListener("click", () => {
-      const feedback = lessonViewer.querySelector("#quiz-feedback");
+      const questionIndex = Number(button.dataset.question);
       const selected = Number(button.dataset.option);
-      const correct = selected === lesson.answer;
+      const question = lesson.questions[questionIndex];
+
+      const questionContainer = button.closest(".quiz-question");
+      const feedback = questionContainer.querySelector(".quiz-feedback");
+
+      const correct = selected === question.answer;
 
       feedback.textContent = correct
-        ? "🎉 Correct! " + lesson.explanation
-        : "Not quite. Try again and review the lesson.";
+        ? "🎉 Correct! " + question.explanation
+        : "Not quite. Review the lesson and try again.";
 
       feedback.style.color = correct ? "#86efac" : "#fca5a5";
 
       if (correct) {
-        lessonViewer.querySelectorAll(".quiz-option").forEach(option => {
+        questionContainer.querySelectorAll(".quiz-option").forEach(option => {
           option.disabled = true;
+          option.style.opacity = "0.65";
         });
+
+        button.style.background = "#166534";
       }
     });
   });
 
+  const completeButton = lessonViewer.querySelector("#completeLessonButton");
+
+  completeButton.addEventListener("click", () => {
+    const savedLessons = JSON.parse(
+      localStorage.getItem("jozzyCompletedLessons") || "[]"
+    );
+
+    if (!savedLessons.includes(lessonKey)) {
+      savedLessons.push(lessonKey);
+
+      localStorage.setItem(
+        "jozzyCompletedLessons",
+        JSON.stringify(savedLessons)
+      );
+    }
+
+    completeButton.textContent = "✓ Completed";
+  });
+
   lessonViewer.scrollIntoView({ behavior: "smooth" });
 }
-const completedLessons = JSON.parse(
-  localStorage.getItem("jozzyCompletedLessons") || "[]"
-);
 
-const lessonKey = `${schoolTitle}::${moduleTitle}`;
-
-const completeButton = document.createElement("button");
-
-completeButton.textContent = completedLessons.includes(lessonKey)
-  ? "✓ Completed"
-  : "Mark as Completed";
-
-completeButton.addEventListener("click", () => {
-  if (!completedLessons.includes(lessonKey)) {
-    completedLessons.push(lessonKey);
-    localStorage.setItem(
-      "jozzyCompletedLessons",
-      JSON.stringify(completedLessons)
-    );
-    completeButton.textContent = "✓ Completed";
-  }
-});
-
-lessonViewer.appendChild(completeButton);
