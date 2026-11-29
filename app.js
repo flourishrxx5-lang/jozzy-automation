@@ -19,53 +19,160 @@ document.getElementById("schoolGrid").innerHTML=schools.map((s,i)=>`<article cla
 document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("menu").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
 // JOZZY AUTOMATION - LEARNING PATH
+
 const learningSchools = [
   {
-    title: "AI & Artificial Intelligence",
-    description: "Learn how to use AI tools to solve problems and build income opportunities.",
-    modules: ["AI Fundamentals", "AI Tools", "Prompt Engineering", "AI Projects"]
+    title: "AI Fundamentals",
+    description: "Understand artificial intelligence, how it works, its capabilities and how it is changing the world.",
+    modules: [
+      "AI Fundamentals",
+      "Introduction to Artificial Intelligence",
+      "How AI Works",
+      "Practical Uses of AI"
+    ]
   },
   {
-    title: "AI Filmmaking & Content Creation",
-    description: "Create videos, stories, images and engaging digital content with AI.",
-    modules: ["Storytelling", "AI Images", "AI Video", "Content Production"]
+    title: "AI Tools & Prompt Engineering",
+    description: "Learn to use powerful AI tools and communicate with them effectively to get excellent results.",
+    modules: [
+      "AI Tools",
+      "Introduction to Prompt Engineering",
+      "Writing Effective Prompts",
+      "Advanced Prompt Techniques"
+    ]
   },
   {
-    title: "YouTube Automation",
-    description: "Build and grow YouTube channels with effective content systems.",
-    modules: ["Channel Setup", "Niche Research", "Video Production", "Growth & Monetization"]
+    title: "AI Projects & Practical Applications",
+    description: "Apply AI knowledge to solve real problems and create useful projects.",
+    modules: [
+      "Planning AI Projects",
+      "Building Your First AI Project",
+      "Practical AI Applications",
+      "Completing Real-World Projects"
+    ]
   },
   {
-    title: "Digital Marketing & Sales",
-    description: "Learn how to attract customers, market products and make sales.",
-    modules: ["Marketing Basics", "Customer Psychology", "Copywriting", "Sales Funnels"]
+    title: "AI Filmmaking & Video Production",
+    description: "Create animated stories, films, advertisements and professional videos using AI.",
+    modules: [
+      "AI Storytelling",
+      "AI Image Generation",
+      "AI Video Generation",
+      "AI Film Production"
+    ]
   },
   {
-    title: "Freelancing & Remote Work",
-    description: "Turn valuable skills into paid services for clients.",
-    modules: ["Choosing a Skill", "Portfolio Building", "Finding Clients", "Client Management"]
+    title: "AI Creative Services",
+    description: "Use AI to offer creative services such as graphic design, writing, editing and voiceovers.",
+    modules: [
+      "AI Graphic Design",
+      "AI Writing & Copy Creation",
+      "AI Audio & Voiceovers",
+      "Creative Service Projects"
+    ]
   },
   {
-    title: "Business & Entrepreneurship",
-    description: "Learn how to build, manage and grow a real business.",
-    modules: ["Business Ideas", "Market Research", "Business Models", "Scaling"]
+    title: "Content Creation & Personal Branding",
+    description: "Build a recognisable identity, create valuable content and grow an online community.",
+    modules: [
+      "Content Creation Basics",
+      "Personal Branding",
+      "Content Strategy",
+      "Audience Engagement"
+    ]
   },
   {
-    title: "Automation & Productivity",
-    description: "Build systems that reduce repetitive work and save time.",
-    modules: ["Automation Basics", "No-Code Tools", "Workflow Design", "Practical Projects"]
+    title: "YouTube Business & Audience Building",
+    description: "Build, manage and grow YouTube channels through research, content systems and monetisation.",
+    modules: [
+      "YouTube Channel Setup",
+      "Niche & Audience Research",
+      "Video Strategy & Production",
+      "YouTube Growth & Monetisation"
+    ]
   },
   {
-    title: "Digital Products & E-commerce",
-    description: "Create and sell digital and physical products online.",
-    modules: ["Product Research", "Product Creation", "Online Stores", "Customer Experience"]
+    title: "Human Psychology & Consumer Behaviour",
+    description: "Understand attention, trust, decision-making and why people choose products and services.",
+    modules: [
+      "Introduction to Human Psychology",
+      "Consumer Behaviour",
+      "Building Trust & Influence",
+      "Ethical Persuasion"
+    ]
   },
   {
-    title: "Money & Financial Skills",
-    description: "Understand pricing, budgeting, profit and business finance.",
-    modules: ["Money Management", "Pricing", "Profit & Loss", "Financial Planning"]
+    title: "Making Money Online",
+    description: "Explore legitimate online income opportunities, business models and digital skills.",
+    modules: [
+      "Online Income Fundamentals",
+      "Digital Income Models",
+      "Choosing Income Opportunities",
+      "Building Sustainable Online Income"
+    ]
+  },
+  {
+    title: "Freelancing & Client Acquisition",
+    description: "Turn your skills into paid services, attract clients and build a freelance business.",
+    modules: [
+      "Choosing a Freelance Skill",
+      "Portfolio Building",
+      "Finding & Winning Clients",
+      "Client Management"
+    ]
+  },
+  {
+    title: "Digital Products, Online Education & Digital Marketing",
+    description: "Create and sell digital products, educational resources and market them effectively.",
+    modules: [
+      "Creating Digital Products",
+      "Building Online Courses",
+      "Digital Marketing Fundamentals",
+      "Advertising & Sales Strategies"
+    ]
+  },
+  {
+    title: "Entrepreneurship & Business Building",
+    description: "Turn ideas into organised businesses, find customers and build sustainable companies.",
+    modules: [
+      "Finding Business Ideas",
+      "Market Research",
+      "Business Models",
+      "Business Growth & Scaling"
+    ]
+  },
+  {
+    title: "Business Finance, Automation & Emerging Technology",
+    description: "Understand business finances, automate operations and explore emerging technologies.",
+    modules: [
+      "Business Finance Fundamentals",
+      "Budgeting, Revenue & Profit",
+      "Business Automation",
+      "Emerging Technologies"
+    ]
+  },
+  {
+    title: "Website, App & SaaS Development",
+    description: "Learn how websites, mobile applications, APIs and subscription-based software are built.",
+    modules: [
+      "Website Development Basics",
+      "App Development Fundamentals",
+      "Understanding APIs",
+      "Building SaaS Products"
+    ]
+  },
+  {
+    title: "E-commerce & Online Selling",
+    description: "Learn product research, online stores, selling strategies, fulfilment and customer care.",
+    modules: [
+      "E-commerce Fundamentals",
+      "Product Research",
+      "Building an Online Store",
+      "Sales, Fulfilment & Customer Care"
+    ]
   }
 ];
+
 // DISPLAY THE JOZZY AUTOMATION LEARNING SCHOOLS
 // DISPLAY EXPANDABLE JOZZY AUTOMATION LEARNING SCHOOLS
 const schoolGrid = document.getElementById("schoolGrid");
