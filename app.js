@@ -107,6 +107,7 @@ document.querySelectorAll(".module-link").forEach(button => {
   button.addEventListener("click", () => {
     const school = learningSchools[button.dataset.school];
     const module = school.modules[button.dataset.module];
+    alert("Module button is working: " + module);
     openLesson(school.title, module);
   });
 });
