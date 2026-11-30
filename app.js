@@ -2166,7 +2166,10 @@ function handleQuizAnswer(button) {
 
 // ---------- CLICK EVENTS ----------
 
+
 document.addEventListener("click", event => {
+
+  // Expand or collapse school cards
   const toggle = event.target.closest(".school-toggle");
 
   if (toggle) {
@@ -2178,13 +2181,17 @@ document.addEventListener("click", event => {
       panel.hidden = isOpen;
 
       toggle.setAttribute("aria-expanded", String(!isOpen));
-      toggle.querySelector("span").textContent =
-        isOpen ? "＋" : "−";
+
+      const icon = toggle.querySelector("span");
+      if (icon) {
+        icon.textContent = isOpen ? "＋" : "−";
+      }
     }
 
     return;
   }
 
+  // Open a lesson
   const lessonButton = event.target.closest(".module-link");
 
   if (lessonButton) {
@@ -2193,16 +2200,21 @@ document.addEventListener("click", event => {
       Number(lessonButton.dataset.module),
       Number(lessonButton.dataset.lesson)
     );
+
     return;
   }
 
-  const quizButton = event.target.closest(".quiz-option");
+  // Check quiz answers
+  const quizButton = event.target.closest(
+    ".quiz-option[data-quiz-choice]"
+  );
 
   if (quizButton) {
     handleQuizAnswer(quizButton);
     return;
   }
 
+  // Lesson actions
   const actionButton = event.target.closest("[data-action]");
 
   if (actionButton) {
@@ -2228,13 +2240,17 @@ document.addEventListener("click", event => {
           next.lessonIndex
         );
       } else {
-        alert("Congratulations! You have reached the end of the academy lessons.");
+        alert(
+          "Congratulations! You have reached the end of the academy lessons."
+        );
       }
 
       return;
     }
   }
+
 });
+
 
 // ---------- SEARCH ----------
 
