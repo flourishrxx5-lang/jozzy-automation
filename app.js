@@ -812,7 +812,7 @@ const schoolGrid = $("#schoolGrid");
 const schoolSearch = $("#schoolSearch");
 const lessonViewer = $("#lessonViewer");
 const menuButton = $("#menu");
-const mainNav = $(".main-nav");
+const mainNav = $("#sidebar");
 
 // ---------- PROGRESS STORAGE ----------
 
@@ -1074,7 +1074,727 @@ const resources = [
 
 // ---------- LESSON CONTENT ----------
 
+
 function createLessonContent(school, module, lesson) {
+  const schoolId = school.id;
+  const schoolName = school.title || school.name || "Jozzy Academy";
+  const moduleName = module.title || module.name || "Learning Module";
+  const lessonName =
+    typeof lesson === "string"
+      ? lesson
+      : lesson.title || lesson.name || "New Lesson";
+
+  const profiles = {
+    "artificial-intelligence": {
+      intro: "Understand artificial intelligence and learn how to use AI tools to solve real-world problems.",
+      concepts: [
+        "What artificial intelligence means and how it works.",
+        "The difference between AI, machine learning and automation.",
+        "How to choose the right AI tool for a particular task."
+      ],
+      workflow: [
+        "Identify a task that could benefit from AI.",
+        "Choose an appropriate AI tool.",
+        "Give the tool clear instructions and context.",
+        "Review its output and correct any mistakes.",
+        "Apply the improved result to your task."
+      ],
+      project: "Use an AI assistant to research a topic, organise the information and produce a useful final document.",
+      resources: [
+        ["ChatGPT", "https://chatgpt.com/"],
+        ["Google Gemini", "https://gemini.google.com/"],
+        ["Microsoft Learn AI", "https://learn.microsoft.com/ai/"]
+      ]
+    },
+
+    "ai-storytelling": {
+      intro: "Learn to create compelling stories using AI writing, image generation and video production tools.",
+      concepts: [
+        "Story structure, conflict, characters and resolution.",
+        "Writing prompts that produce consistent characters.",
+        "Creating scenes, images, narration and animation.",
+        "Maintaining visual and narrative continuity."
+      ],
+      workflow: [
+        "Develop a story idea and central message.",
+        "Create your characters and describe their appearances.",
+        "Divide the story into scenes.",
+        "Write detailed image and video prompts.",
+        "Generate visuals and assemble the scenes.",
+        "Add narration, sound effects and editing."
+      ],
+      project: "Create a short animated story with a beginning, conflict and satisfying ending.",
+      resources: [
+        ["Google Flow", "https://labs.google/fx/"],
+        ["Canva", "https://www.canva.com/"],
+        ["CapCut", "https://www.capcut.com/"]
+      ]
+    },
+
+    "graphic-design": {
+      intro: "Learn visual communication and how to create professional designs for brands, businesses and social media.",
+      concepts: [
+        "Colour theory and colour combinations.",
+        "Typography, spacing and visual hierarchy.",
+        "Composition, alignment and contrast.",
+        "Brand identity and design consistency."
+      ],
+      workflow: [
+        "Identify the purpose and audience of the design.",
+        "Choose a suitable canvas size.",
+        "Select complementary colours and fonts.",
+        "Arrange text and images clearly.",
+        "Review spacing and readability.",
+        "Export the design in the correct format."
+      ],
+      project: "Design a professional promotional flyer for a fictional business.",
+      resources: [
+        ["Canva", "https://www.canva.com/"],
+        ["Adobe Express", "https://www.adobe.com/express/"],
+        ["Google Fonts", "https://fonts.google.com/"]
+      ]
+    },
+
+    "video-editing": {
+      intro: "Develop practical video editing skills, from organising footage to producing polished videos.",
+      concepts: [
+        "Video timelines, tracks and editing tools.",
+        "Cuts, transitions and pacing.",
+        "Audio balancing and sound effects.",
+        "Colour correction and export settings."
+      ],
+      workflow: [
+        "Import and organise your footage.",
+        "Arrange clips in the correct sequence.",
+        "Remove unnecessary sections.",
+        "Add titles, music and sound effects.",
+        "Adjust colour and audio levels.",
+        "Export and review the final video."
+      ],
+      project: "Edit a one-minute video with an opening, main content, background music and closing.",
+      resources: [
+        ["CapCut", "https://www.capcut.com/"],
+        ["DaVinci Resolve", "https://www.blackmagicdesign.com/products/davinciresolve"],
+        ["Adobe Premiere", "https://www.adobe.com/products/premiere.html"]
+      ]
+    },
+
+    "content-creation": {
+      intro: "Learn to plan, create and publish valuable content that attracts and retains an audience.",
+      concepts: [
+        "Content niches and target audiences.",
+        "Content pillars and content calendars.",
+        "Hooks, storytelling and audience retention.",
+        "Repurposing content across platforms."
+      ],
+      workflow: [
+        "Choose your content niche.",
+        "Identify your ideal audience.",
+        "Develop content ideas.",
+        "Write a strong opening hook.",
+        "Create and edit your content.",
+        "Publish and study audience responses."
+      ],
+      project: "Create a seven-day content calendar for a chosen niche.",
+      resources: [
+        ["Canva", "https://www.canva.com/"],
+        ["YouTube Studio", "https://studio.youtube.com/"],
+        ["TikTok Creative Center", "https://ads.tiktok.com/business/creativecenter/"]
+      ]
+    },
+
+    "digital-marketing": {
+      intro: "Understand how businesses attract customers, promote products and measure marketing performance online.",
+      concepts: [
+        "Target audiences and customer journeys.",
+        "Search engine optimisation.",
+        "Social media marketing.",
+        "Email marketing and advertising.",
+        "Marketing analytics and conversion."
+      ],
+      workflow: [
+        "Choose a product or service to promote.",
+        "Research its ideal customers.",
+        "Select suitable marketing channels.",
+        "Create a campaign message.",
+        "Publish the campaign.",
+        "Measure results and improve performance."
+      ],
+      project: "Develop a basic digital marketing campaign for a small business.",
+      resources: [
+        ["Google Skillshop", "https://skillshop.withgoogle.com/"],
+        ["Meta Blueprint", "https://www.facebook.com/business/learn"],
+        ["HubSpot Academy", "https://academy.hubspot.com/"]
+      ]
+    },
+
+    "making-money-online": {
+      intro: "Explore legitimate online income models and learn how to turn useful skills into valuable services or products.",
+      concepts: [
+        "Freelancing and selling digital services.",
+        "Digital products and online stores.",
+        "Affiliate marketing and commissions.",
+        "Building trust and finding customers.",
+        "Income, expenses and business sustainability."
+      ],
+      workflow: [
+        "Identify a useful skill or product.",
+        "Choose an appropriate income model.",
+        "Define the customer you want to serve.",
+        "Create an offer with clear value.",
+        "Find potential customers.",
+        "Deliver quality work and collect feedback."
+      ],
+      project: "Create a simple online business plan with one income model, target audience and customer acquisition strategy.",
+      resources: [
+        ["Fiverr", "https://www.fiverr.com/"],
+        ["Upwork", "https://www.upwork.com/"],
+        ["Payhip", "https://payhip.com/"]
+      ]
+    },
+
+    "youtube-business": {
+      intro: "Learn how to build and manage a YouTube channel as a long-term content business.",
+      concepts: [
+        "Choosing a profitable and sustainable niche.",
+        "Channel branding and positioning.",
+        "Titles, thumbnails and video packaging.",
+        "Audience retention and analytics.",
+        "YouTube monetisation policies."
+      ],
+      workflow: [
+        "Choose a channel niche.",
+        "Research your intended audience.",
+        "Create channel branding.",
+        "Plan and produce quality videos.",
+        "Write compelling titles and descriptions.",
+        "Study analytics and improve future uploads."
+      ],
+      project: "Develop a YouTube channel plan containing its niche, branding, ten video ideas and publishing schedule.",
+      resources: [
+        ["YouTube Studio", "https://studio.youtube.com/"],
+        ["YouTube Creator Academy", "https://creatoracademy.youtube.com/"],
+        ["Canva", "https://www.canva.com/"]
+      ]
+    },
+
+    "live-streaming": {
+      intro: "Learn how to plan, produce and manage engaging live broadcasts.",
+      concepts: [
+        "Streaming equipment and internet requirements.",
+        "Broadcast layouts and scenes.",
+        "Audio, lighting and camera positioning.",
+        "Audience interaction and moderation.",
+        "Stream scheduling and monetisation."
+      ],
+      workflow: [
+        "Choose a streaming platform.",
+        "Prepare your equipment and internet connection.",
+        "Set up your streaming software.",
+        "Test your microphone and camera.",
+        "Prepare your broadcast content.",
+        "Go live and interact with viewers."
+      ],
+      project: "Set up and record a short practice livestream with an opening, main segment and closing.",
+      resources: [
+        ["OBS Studio", "https://obsproject.com/"],
+        ["YouTube Live", "https://www.youtube.com/"],
+        ["Twitch Creator Camp", "https://www.twitch.tv/creatorcamp/"]
+      ]
+    },
+
+    "web-development": {
+      intro: "Learn how websites are planned, designed and built using modern web technologies.",
+      concepts: [
+        "HTML structure and semantic elements.",
+        "CSS styling and responsive layouts.",
+        "JavaScript and interactive behaviour.",
+        "Website hosting and deployment.",
+        "Testing and debugging."
+      ],
+      workflow: [
+        "Plan the purpose and structure of the website.",
+        "Create the HTML content.",
+        "Style the website with CSS.",
+        "Add functionality using JavaScript.",
+        "Test the website on different screen sizes.",
+        "Publish it using a hosting service."
+      ],
+      project: "Build a responsive personal portfolio website with an introduction, skills and contact section.",
+      resources: [
+        ["freeCodeCamp", "https://www.freecodecamp.org/"],
+        ["MDN Web Docs", "https://developer.mozilla.org/"],
+        ["GitHub", "https://github.com/"]
+      ]
+    },
+
+    "cybersecurity": {
+      intro: "Learn how computers, networks, applications and personal information are protected from digital threats.",
+      concepts: [
+        "Cybersecurity principles and terminology.",
+        "Common online threats and attack methods.",
+        "Passwords, authentication and access control.",
+        "Network security and safe browsing.",
+        "Ethical hacking and responsible disclosure."
+      ],
+      workflow: [
+        "Identify the system or information being protected.",
+        "Understand possible security risks.",
+        "Apply strong authentication practices.",
+        "Keep software and systems updated.",
+        "Monitor for suspicious activity.",
+        "Document and report security issues responsibly."
+      ],
+      project: "Create a personal cybersecurity checklist covering passwords, device security, backups and phishing awareness.",
+      resources: [
+        ["Cisco Skills for All", "https://skillsforall.com/"],
+        ["TryHackMe", "https://tryhackme.com/"],
+        ["OWASP", "https://owasp.org/"]
+      ]
+    },
+
+    "entrepreneurship": {
+      intro: "Develop the knowledge needed to identify opportunities, build businesses and manage business growth.",
+      concepts: [
+        "Identifying problems and business opportunities.",
+        "Market research and customer validation.",
+        "Business models and value propositions.",
+        "Operations, marketing and customer service.",
+        "Business growth and risk management."
+      ],
+      workflow: [
+        "Identify a problem people need solved.",
+        "Research potential customers.",
+        "Develop a solution.",
+        "Calculate basic startup costs.",
+        "Test the business idea.",
+        "Improve the offer using customer feedback."
+      ],
+      project: "Prepare a business model for a small business, including its customers, product, costs and revenue.",
+      resources: [
+        ["SBA Learning", "https://www.sba.gov/"],
+        ["HubSpot Academy", "https://academy.hubspot.com/"],
+        ["Canva", "https://www.canva.com/"]
+      ]
+    },
+
+    "human-psychology": {
+      intro: "Explore human behaviour, emotions, motivation, memory and the factors that influence decision-making.",
+      concepts: [
+        "Introduction to psychological principles.",
+        "Learning, memory and attention.",
+        "Emotions and motivation.",
+        "Social behaviour and communication.",
+        "Critical thinking about psychological claims."
+      ],
+      workflow: [
+        "Identify the behaviour being studied.",
+        "Describe the situation objectively.",
+        "Consider possible psychological explanations.",
+        "Examine evidence rather than assumptions.",
+        "Compare different explanations.",
+        "Summarise what the evidence supports."
+      ],
+      project: "Observe a common everyday behaviour and write a short evidence-based explanation of possible influencing factors.",
+      resources: [
+        ["OpenStax Psychology", "https://openstax.org/details/books/psychology-2e"],
+        ["APA", "https://www.apa.org/"],
+        ["Simply Psychology", "https://www.simplypsychology.org/"]
+      ]
+    },
+
+    "financial-literacy": {
+      intro: "Learn how to manage money, understand financial decisions and build healthier financial habits.",
+      concepts: [
+        "Income, expenses and budgeting.",
+        "Saving and emergency funds.",
+        "Interest, borrowing and debt.",
+        "Investing fundamentals and risk.",
+        "Financial goals and planning."
+      ],
+      workflow: [
+        "Calculate your available income.",
+        "List and categorise your expenses.",
+        "Create a realistic budget.",
+        "Set a savings target.",
+        "Understand the risks before borrowing or investing.",
+        "Review your financial progress regularly."
+      ],
+      project: "Create a monthly sample budget showing income, expenses, savings and financial goals.",
+      resources: [
+        ["Khan Academy Finance", "https://www.khanacademy.org/college-careers-more/personal-finance"],
+        ["Investopedia", "https://www.investopedia.com/"],
+        ["Central Bank of Nigeria", "https://www.cbn.gov.ng/"]
+      ]
+    },
+
+    "personal-development": {
+      intro: "Build practical habits that improve learning, productivity, communication and personal effectiveness.",
+      concepts: [
+        "Goal setting and personal direction.",
+        "Time management and prioritisation.",
+        "Discipline and habit formation.",
+        "Communication and problem-solving.",
+        "Reflection and continuous improvement."
+      ],
+      workflow: [
+        "Identify an area you want to improve.",
+        "Set a clear and measurable goal.",
+        "Break the goal into manageable actions.",
+        "Create a realistic daily routine.",
+        "Track your progress.",
+        "Review your results and make adjustments."
+      ],
+      project: "Create a 30-day personal development plan with measurable weekly goals.",
+      resources: [
+        ["Coursera", "https://www.coursera.org/"],
+        ["Khan Academy", "https://www.khanacademy.org/"],
+        ["Notion", "https://www.notion.com/"]
+      ]
+    }
+  };
+
+  const profile = profiles[schoolId] || {
+    intro: "Develop practical knowledge and skills through structured learning and hands-on exercises.",
+    concepts: [
+      "Understand the foundations of this subject.",
+      "Learn important terms and principles.",
+      "Explore real-world applications."
+    ],
+    workflow: [
+      "Understand the lesson objective.",
+      "Study the important concepts.",
+      "Follow a practical example.",
+      "Complete the exercise.",
+      "Review your results."
+    ],
+    project: "Create a practical example demonstrating what you learned.",
+    resources: [
+      ["Google Search", "https://www.google.com/"],
+      ["Khan Academy", "https://www.khanacademy.org/"]
+    ]
+  };
+
+  const escapeHTML = value =>
+    String(value).replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[character]);
+
+  const listHTML = items =>
+    items.map(item => `<li>${escapeHTML(item)}</li>`).join("");
+
+  const resourcesHTML = profile.resources.map(resource => `
+    <a class="resource-link"
+       href="${escapeHTML(resource[1])}"
+       target="_blank"
+       rel="noopener noreferrer">
+       ${escapeHTML(resource[0])} ↗
+    </a>
+  `).join("");
+
+  return `
+    <div class="lesson-content">
+
+      <p class="eyebrow">JOZZY ACADEMY · CLASSROOM</p>
+
+      <h2>${escapeHTML(lessonName)}</h2>
+
+      <p><strong>School:</strong> ${escapeHTML(schoolName)}</p>
+      <p><strong>Module:</strong> ${escapeHTML(moduleName)}</p>
+
+      <section class="lesson-section">
+        <h3>1. Introduction</h3>
+        <p>${escapeHTML(profile.intro)}</p>
+        <p>
+          In this lesson, we will focus on
+          <strong>${escapeHTML(lessonName)}</strong>.
+          You will learn the important ideas and how to apply
+          them in practical situations.
+        </p>
+      </section>
+
+      <section class="lesson-section">
+        <h3>2. What you will learn</h3>
+        <ul>${listHTML(profile.concepts)}</ul>
+      </section>
+
+      <section class="lesson-section">
+        <h3>3. Understanding the topic</h3>
+        <p>
+          Start by understanding the meaning of the topic.
+          Identify its important principles, how they work
+          and why they matter in real-world situations.
+        </p>
+        <p>
+          Connect the ideas to the examples in this lesson.
+          Do not rush through unfamiliar terms. Research them
+          and make notes in your own words.
+        </p>
+      </section>
+
+      <section class="lesson-section">
+        <h3>4. Practical step-by-step guide</h3>
+        <ol>${listHTML(profile.workflow)}</ol>
+      </section>
+
+      <section class="lesson-section">
+        <h3>5. Your practical assignment</h3>
+        <p>${escapeHTML(profile.project)}</p>
+        <p>
+          Complete the task yourself. Save your work so you
+          can compare it with your future projects.
+        </p>
+      </section>
+
+      <section class="lesson-section">
+        <h3>6. Recommended learning resources</h3>
+        <p>Use these resources to explore the subject further:</p>
+        <div class="resource-list">
+          ${resourcesHTML}
+        </div>
+      </section>
+
+      <section class="lesson-section">
+        <h3>7. Before you continue</h3>
+        <ul>
+          <li>Can you explain the main idea in your own words?</li>
+          <li>Can you identify a real-world application?</li>
+          <li>Have you attempted the practical assignment?</li>
+          <li>What would you like to understand better?</li>
+        </ul>
+      </section>
+
+    </div>
+  `;
+}
+
+/* ==========================================
+   JOZZY ACADEMY — SCHOOL QUIZ BANK
+   PART 3: SUBJECT-SPECIFIC ASSESSMENTS
+   ========================================== */
+
+const JozzyQuizBank = {
+  "artificial-intelligence": [
+    {
+      question: "What is the main purpose of artificial intelligence?",
+      options: [
+        "To enable machines to perform tasks that normally require human intelligence",
+        "To replace every computer",
+        "To increase internet speed",
+        "To store electricity"
+      ],
+      answer: 0,
+      explanation: "AI enables computer systems to perform tasks such as learning, recognising patterns, generating content and solving problems."
+    }
+  ],
+
+  "ai-storytelling": [
+    {
+      question: "Why is character consistency important in AI storytelling?",
+      options: [
+        "It makes every scene shorter",
+        "It keeps a character's appearance recognisable across scenes",
+        "It removes the need for a storyline",
+        "It automatically adds background music"
+      ],
+      answer: 1,
+      explanation: "Consistent character descriptions help maintain the same appearance across different generated scenes."
+    }
+  ],
+
+  "graphic-design": [
+    {
+      question: "What is visual hierarchy in graphic design?",
+      options: [
+        "Making every element the same size",
+        "Using only one colour",
+        "Arranging elements to guide the viewer's attention",
+        "Removing all images"
+      ],
+      answer: 2,
+      explanation: "Visual hierarchy helps viewers understand what to notice first, second and third in a design."
+    }
+  ],
+
+  "video-editing": [
+    {
+      question: "What is the purpose of a video timeline?",
+      options: [
+        "To arrange and organise clips over time",
+        "To increase camera resolution",
+        "To create an internet connection",
+        "To charge a camera"
+      ],
+      answer: 0,
+      explanation: "The timeline allows editors to arrange clips, audio, titles and effects in the correct sequence."
+    }
+  ],
+
+  "content-creation": [
+    {
+      question: "What is a content niche?",
+      options: [
+        "A video editing application",
+        "A specific subject area or audience a creator focuses on",
+        "A type of camera",
+        "A social media password"
+      ],
+      answer: 1,
+      explanation: "A niche gives a creator a clear subject focus and helps attract an interested audience."
+    }
+  ],
+
+  "digital-marketing": [
+    {
+      question: "What does SEO stand for?",
+      options: [
+        "Social Engagement Operation",
+        "Search Engine Optimisation",
+        "System Editing Option",
+        "Sales Email Organisation"
+      ],
+      answer: 1,
+      explanation: "SEO means Search Engine Optimisation. It involves improving content and websites so they can appear more prominently in search results."
+    }
+  ],
+
+  "making-money-online": [
+    {
+      question: "What is freelancing?",
+      options: [
+        "Working independently by offering services to clients",
+        "Receiving money without providing value",
+        "Buying a computer",
+        "Posting pictures every day"
+      ],
+      answer: 0,
+      explanation: "Freelancers offer their skills or services to clients, often working on individual projects or contracts."
+    }
+  ],
+
+  "youtube-business": [
+    {
+      question: "What is the purpose of a YouTube thumbnail?",
+      options: [
+        "To edit the video's audio",
+        "To replace the video description",
+        "To give viewers a visual preview that encourages them to click",
+        "To automatically monetise a channel"
+      ],
+      answer: 2,
+      explanation: "A thumbnail helps communicate what a video is about and can influence whether viewers choose to watch."
+    }
+  ],
+
+  "live-streaming": [
+    {
+      question: "What is OBS Studio commonly used for?",
+      options: [
+        "Creating bank accounts",
+        "Recording and live-streaming video",
+        "Designing websites only",
+        "Writing computer viruses"
+      ],
+      answer: 1,
+      explanation: "OBS Studio is software used to record video and produce live broadcasts."
+    }
+  ],
+
+  "web-development": [
+    {
+      question: "What is HTML mainly used for?",
+      options: [
+        "Structuring content on web pages",
+        "Editing audio",
+        "Protecting a computer from viruses",
+        "Managing bank transactions"
+      ],
+      answer: 0,
+      explanation: "HTML provides the structure and meaning of content on a web page."
+    }
+  ],
+
+  "cybersecurity": [
+    {
+      question: "Which of these is a strong cybersecurity practice?",
+      options: [
+        "Sharing passwords with friends",
+        "Using the same password everywhere",
+        "Using unique passwords and multi-factor authentication",
+        "Ignoring software updates"
+      ],
+      answer: 2,
+      explanation: "Unique passwords and multi-factor authentication make it harder for attackers to access accounts."
+    }
+  ],
+
+  "entrepreneurship": [
+    {
+      question: "What should an entrepreneur investigate before launching a business?",
+      options: [
+        "Only the business logo",
+        "Customer needs and market demand",
+        "The owner's favourite colour",
+        "The number of social media followers they have personally"
+      ],
+      answer: 1,
+      explanation: "Understanding customers and market demand helps determine whether a business idea solves a real problem."
+    }
+  ],
+
+  "human-psychology": [
+    {
+      question: "What does psychology study?",
+      options: [
+        "Only the human brain's physical structure",
+        "The behaviour and mental processes of people",
+        "Only financial markets",
+        "The movement of planets"
+      ],
+      answer: 1,
+      explanation: "Psychology is the scientific study of behaviour and mental processes."
+    }
+  ],
+
+  "financial-literacy": [
+    {
+      question: "What is a budget?",
+      options: [
+        "A plan for managing income and expenses",
+        "A type of bank card",
+        "A loan agreement",
+        "A business advertisement"
+      ],
+      answer: 0,
+      explanation: "A budget helps you plan how money will be earned, spent and saved."
+    }
+  ],
+
+  "personal-development": [
+    {
+      question: "What makes a goal easier to track?",
+      options: [
+        "Keeping it secret",
+        "Making it extremely vague",
+        "Making it specific and measurable",
+        "Changing it every day"
+      ],
+      answer: 2,
+      explanation: "Specific, measurable goals make it easier to monitor progress and identify what needs improvement."
+    }
+  ]
+};
+
+/* Retrieve the assessment for a school */
+
+function getSchoolQuiz(schoolId) {
+  return JozzyQuizBank[schoolId] || [];
+}
+
   const title = escapeHTML(lesson);
   const moduleTitle = escapeHTML(module.title);
   const schoolTitle = escapeHTML(school.title);
