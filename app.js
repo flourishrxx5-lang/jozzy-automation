@@ -1909,6 +1909,7 @@ function getSchoolQuiz(schoolId) {
 
 let activeLesson = null;
 
+
 function openLesson(schoolIndex, moduleIndex, lessonIndex) {
   const school = schools[schoolIndex];
   if (!school) return;
@@ -1943,6 +1944,39 @@ function openLesson(schoolIndex, moduleIndex, lessonIndex) {
     return;
   }
 
+  // Get the assessment for this school
+  const questions = getSchoolQuiz(school.id);
+  const question = questions[0];
+
+  const quizHTML = question ? `
+    <section class="lesson-quiz" data-quiz-school="${escapeHTML(school.id)}">
+      <h3>🧠 Knowledge Check</h3>
+
+      <p class="quiz-question">
+        ${escapeHTML(question.question)}
+      </p>
+
+      <div class="quiz-options">
+        ${question.options.map((option, index) => `
+          <button
+            class="quiz-option"
+            type="button"
+            data-quiz-choice="${index}"
+          >
+            ${escapeHTML(option)}
+          </button>
+        `).join("")}
+      </div>
+
+      <p class="quiz-feedback" aria-live="polite"></p>
+    </section>
+  ` : `
+    <section class="lesson-quiz">
+      <h3>🧠 Knowledge Check</h3>
+      <p>Assessment questions for this school are being prepared.</p>
+    </section>
+  `;
+
   lessonViewer.hidden = false;
 
   lessonViewer.innerHTML = `
@@ -1964,30 +1998,7 @@ function openLesson(schoolIndex, moduleIndex, lessonIndex) {
 
       ${createLessonContent(school, module, lesson)}
 
-      <section class="lesson-quiz">
-        <h3>🧠 Knowledge check</h3>
-
-        <p>
-          What is the best way to develop a practical understanding
-          of ${escapeHTML(lesson)}?
-        </p>
-
-        <div class="quiz-options">
-          <button class="quiz-option" data-answer="wrong" type="button">
-            Memorise the title without practising.
-          </button>
-
-          <button class="quiz-option" data-answer="correct" type="button">
-            Study the concepts, practise and apply them.
-          </button>
-
-          <button class="quiz-option" data-answer="wrong" type="button">
-            Avoid examples and practical exercises.
-          </button>
-        </div>
-
-        <p class="quiz-feedback" aria-live="polite"></p>
-      </section>
+      ${quizHTML}
 
       <div class="lesson-actions">
         <button
