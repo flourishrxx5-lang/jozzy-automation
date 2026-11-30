@@ -1710,3 +1710,610 @@ a {
     padding: 15px;
   }
 }
+
+/* ==========================================
+   JOZZY AI AUTOMATION — PREMIUM TOP REDESIGN
+   KEEP EXISTING SCHOOL CARD DESIGN
+   ========================================== */
+
+:root {
+  --ja-bg: #0c1224;
+  --ja-panel: #151f38;
+  --ja-panel-light: #1d2947;
+  --ja-purple: #8b72ff;
+  --ja-lavender: #b3a3ff;
+  --ja-gold: #e5bd70;
+  --ja-white: #f8f7ff;
+  --ja-muted: #b9c3da;
+}
+
+/* GLOBAL BACKGROUND */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  background: var(--ja-bg) !important;
+  color: var(--ja-white);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* TOP HEADER */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: 76px;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(12, 18, 36, 0.96) !important;
+  border-bottom: 1px solid rgba(139, 114, 255, 0.25);
+  backdrop-filter: blur(16px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: white !important;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  min-width: 0;
+}
+
+.brand b {
+  color: var(--ja-lavender);
+}
+
+.mark {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: white;
+  font-size: 23px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #7155e9, #b49aff);
+  box-shadow: 0 5px 20px rgba(139, 114, 255, 0.35);
+}
+
+#menu {
+  display: none;
+  width: 43px;
+  height: 43px;
+  border: 1px solid #4b4779;
+  border-radius: 12px;
+  background: #202b49;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* MAIN PAGE LAYOUT */
+
+.layout {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  min-height: calc(100vh - 76px);
+}
+
+#sidebar {
+  position: sticky;
+  top: 76px;
+  height: calc(100vh - 76px);
+  padding: 27px 17px;
+  background: #111a30 !important;
+  border-right: 1px solid rgba(139, 114, 255, 0.18);
+  overflow-y: auto;
+}
+
+#sidebar .eyebrow {
+  margin: 0 0 20px;
+  color: var(--ja-lavender);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+#sidebar > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 12px;
+  margin-bottom: 7px;
+  border-radius: 11px;
+  color: #c5cde0 !important;
+  text-decoration: none;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+#sidebar > a:hover,
+#sidebar > a.active {
+  color: white !important;
+  background: linear-gradient(100deg, #493b91, #29284f);
+}
+
+.side-note {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 35px;
+  padding: 16px;
+  border: 1px solid #51458d;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #28234f, #18213a);
+}
+
+.side-note b {
+  color: white;
+  font-size: 13px;
+}
+
+.side-note small {
+  color: var(--ja-muted);
+  font-size: 11px;
+}
+
+/* MAIN CONTENT */
+
+main#home {
+  width: 100%;
+  min-width: 0;
+  padding: 25px clamp(15px, 3vw, 42px) 35px;
+}
+
+/* HERO SECTION */
+
+.hero {
+  position: relative;
+  min-height: 390px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 25px;
+  padding: clamp(25px, 5vw, 55px);
+  margin-bottom: 25px;
+  overflow: hidden;
+  border: 1px solid rgba(139, 114, 255, 0.3);
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at 85% 50%, rgba(116, 82, 226, 0.25), transparent 45%),
+    linear-gradient(125deg, #182342, #10172b 70%);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.hero .eyebrow {
+  color: var(--ja-lavender);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  margin: 0;
+  color: white !important;
+  font-size: clamp(34px, 5vw, 64px);
+  line-height: 1.04;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--ja-lavender);
+}
+
+.hero h2 {
+  margin: 19px 0 12px;
+  color: white !important;
+  font-size: clamp(17px, 2vw, 24px);
+  line-height: 1.35;
+}
+
+.hero-copy > p:not(.eyebrow) {
+  max-width: 570px;
+  color: #c5cde0 !important;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 17px;
+  padding: 13px 21px;
+  border-radius: 11px;
+  color: white !important;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  background: linear-gradient(110deg, #7054e9, #9975f5);
+  box-shadow: 0 8px 22px rgba(112, 84, 233, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.cta:hover {
+  transform: translateY(-3px);
+}
+
+.hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 25px;
+  color: #e0d8ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* HERO EMBLEM */
+
+.art {
+  position: relative;
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  top: 8px;
+  right: 15px;
+  color: var(--ja-gold);
+  font-size: 28px;
+  text-shadow: 0 0 25px var(--ja-gold);
+}
+
+.hero-orbit {
+  position: absolute;
+  width: 225px;
+  height: 225px;
+  border: 1px solid rgba(180, 154, 255, 0.35);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  transform: rotateX(65deg) rotate(-25deg);
+}
+
+.orbit-two {
+  transform: rotateX(65deg) rotate(45deg);
+  border-color: rgba(229, 189, 112, 0.4);
+}
+
+.hero-emblem {
+  position: relative;
+  z-index: 2;
+  width: 135px;
+  height: 135px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #c5b4ff;
+  border-radius: 35px;
+  background: linear-gradient(145deg, #8265f1, #34276d);
+  box-shadow:
+    0 0 35px rgba(139, 114, 255, 0.4),
+    inset 0 0 25px rgba(255, 255, 255, 0.12);
+  transform: rotate(-7deg);
+}
+
+.hero-emblem span {
+  color: white;
+  font-size: 78px;
+  font-weight: 900;
+  text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hero-visual-label {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.hero-visual-label strong {
+  color: white;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.hero-visual-label small {
+  color: var(--ja-muted);
+  font-size: 11px;
+}
+
+/* BENEFIT CARDS */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 25px 0 45px;
+}
+
+.features article {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #303d5c;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #1b2744, #121c32) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.features article b {
+  color: var(--ja-lavender);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.features article h3 {
+  margin: 12px 0 7px;
+  color: white !important;
+  font-size: 17px;
+}
+
+.features article p {
+  margin: 0;
+  color: var(--ja-muted) !important;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* SCHOOL SECTION — DO NOT CHANGE SCHOOL CARD STYLES */
+
+#schools {
+  padding-top: 15px;
+  margin-bottom: 40px;
+  background: transparent !important;
+}
+
+#schools > .eyebrow {
+  color: var(--ja-lavender);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+#schools > h2 {
+  margin: 10px 0 23px;
+  color: white !important;
+  font-size: clamp(23px, 3vw, 34px);
+}
+
+/* TUTOR SECTION */
+
+.tutor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 27px;
+  margin: 35px 0;
+  border: 1px solid #51458d;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #29234f, #17233d) !important;
+}
+
+.tutor .eyebrow {
+  color: var(--ja-lavender);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.tutor h2 {
+  color: white !important;
+}
+
+.tutor p {
+  color: #c5cde0 !important;
+  line-height: 1.7;
+}
+
+.tutor-icon {
+  color: var(--ja-gold);
+  font-size: 48px;
+  flex-shrink: 0;
+  text-shadow: 0 0 25px rgba(229, 189, 112, 0.4);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 23px 10px;
+  border-top: 1px solid #303b58;
+  color: #9daac4 !important;
+  text-align: center;
+  font-size: 11px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 760px) {
+
+  .topbar {
+    min-height: 65px;
+    padding: 10px 15px;
+  }
+
+  .brand {
+    font-size: 13px;
+    gap: 9px;
+  }
+
+  .mark {
+    width: 37px;
+    height: 37px;
+    font-size: 20px;
+  }
+
+  #menu {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  #sidebar {
+    position: fixed;
+    top: 65px;
+    left: 0;
+    z-index: 999;
+    width: min(285px, 82vw);
+    height: calc(100vh - 65px);
+    transform: translateX(-110%);
+    transition: transform 0.25s ease;
+    box-shadow: 15px 0 35px rgba(0, 0, 0, 0.35);
+  }
+
+  #sidebar.open,
+  #sidebar.show,
+  #sidebar.active {
+    transform: translateX(0);
+  }
+
+  main#home {
+    padding: 14px 12px 25px;
+  }
+
+  .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 27px 20px;
+    border-radius: 19px;
+  }
+
+  .hero h1 {
+    font-size: clamp(34px, 9vw, 48px);
+    letter-spacing: -1.5px;
+  }
+
+  .hero h2 {
+    font-size: 18px;
+  }
+
+  .hero-copy > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+
+  .hero-points {
+    gap: 13px;
+    margin-top: 19px;
+  }
+
+  .art {
+    min-height: 190px;
+  }
+
+  .hero-orbit {
+    width: 155px;
+    height: 155px;
+  }
+
+  .hero-emblem {
+    width: 90px;
+    height: 90px;
+    border-radius: 24px;
+  }
+
+  .hero-emblem span {
+    font-size: 55px;
+  }
+
+  .hero-visual-label {
+    margin-top: 15px;
+  }
+
+  .features {
+    gap: 9px;
+    margin: 17px 0 32px;
+  }
+
+  .features article {
+    padding: 12px 9px;
+    border-radius: 12px;
+  }
+
+  .features article b {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .features article h3 {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .features article p {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  #schools > h2 {
+    font-size: 23px;
+  }
+
+  .tutor {
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .tutor h2 {
+    font-size: 20px;
+  }
+
+  .tutor p {
+    font-size: 12px;
+  }
+
+  .tutor-icon {
+    font-size: 35px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    font-size: 11px;
+  }
+
+  .features article {
+    padding: 10px 7px;
+  }
+
+  .features article h3 {
+    font-size: 11px;
+  }
+}
