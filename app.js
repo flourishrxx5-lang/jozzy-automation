@@ -1794,7 +1794,11 @@ const JozzyQuizBank = {
 function getSchoolQuiz(schoolId) {
   return JozzyQuizBank[schoolId] || [];
 }
+/* ==========================================
+   CREATE LESSON CONTENT
+   ========================================== */
 
+function createLessonContent(school, module, lesson) {
   const title = escapeHTML(lesson);
   const moduleTitle = escapeHTML(module.title);
   const schoolTitle = escapeHTML(school.title);
@@ -1803,7 +1807,7 @@ function getSchoolQuiz(schoolId) {
     <div class="lesson-content">
 
       <span class="lesson-label">
-        ${escapeHTML(school.category)}
+        ${escapeHTML(school.category || "JOZZY ACADEMY")}
       </span>
 
       <h2>${title}</h2>
@@ -1812,98 +1816,426 @@ function getSchoolQuiz(schoolId) {
         Welcome to this lesson in ${schoolTitle}.
         This lesson will help you understand
         ${title.toLowerCase()} and how it connects
-        to ${moduleTitle.toLowerCase()}.
+        to ${moduleTitle}.
       </p>
 
-      <section class="lesson-section">
-        <h3>🎯 What you will learn</h3>
-        <ul>
-          <li>Understand the meaning and purpose of ${title}.</li>
-          <li>Recognise its important concepts and applications.</li>
-          <li>Identify how it can be used in real situations.</li>
-          <li>Apply what you have learned through practical work.</li>
-        </ul>
-      </section>
-
-      <section class="lesson-section">
-        <h3>📖 Understanding the topic</h3>
-
+      <div class="lesson-section">
+        <h3>What You Will Learn</h3>
         <p>
-          Every important skill begins with understanding its
-          foundations. Before trying advanced techniques, learn
-          the basic principles behind the topic and why they matter.
+          In this lesson, you will explore the key ideas,
+          concepts and practical knowledge related to
+          ${title.toLowerCase()}.
         </p>
+      </div>
 
+      <div class="lesson-section">
+        <h3>Understanding the Topic</h3>
         <p>
-          Start by breaking ${title} into smaller ideas.
-          Study each idea carefully, observe examples, and
-          identify how the concepts work together.
+          Learning ${title.toLowerCase()} starts with
+          understanding its basic principles. Take your
+          time to study each idea and think about how
+          you can apply it in real situations.
         </p>
+      </div>
 
+      <div class="lesson-section">
+        <h3>Practical Application</h3>
         <p>
-          Do not focus only on memorising definitions.
-          Your goal is to understand the process, recognise
-          problems and know when to apply the knowledge.
+          Try to connect what you have learned to
+          real-world examples. Practice is an important
+          part of building confidence and improving
+          your skills.
         </p>
-      </section>
+      </div>
 
-      <section class="lesson-section">
-        <h3>🛠️ Practical learning steps</h3>
-
-        <ol>
-          <li>Research the basic concepts behind this topic.</li>
-          <li>Study at least two practical examples.</li>
-          <li>Try the process yourself using an appropriate tool.</li>
-          <li>Record what worked, what failed and what you learned.</li>
-          <li>Repeat the exercise until you can explain the process.</li>
-        </ol>
-      </section>
-
-      <section class="lesson-section">
-        <h3>💡 Professional tip</h3>
-        <p>
-          Build real projects as you learn. A practical result
-          demonstrates your understanding much better than
-          simply reading about a skill.
-        </p>
-      </section>
-
-      <section class="lesson-section lesson-project">
-        <h3>🚀 Your practical assignment</h3>
-
-        <p>
-          Create a small project that demonstrates your
-          understanding of ${title}.
-        </p>
-
-        <ul>
-          <li>Write down the goal of your project.</li>
-          <li>Choose the tools you need.</li>
-          <li>Complete the project yourself.</li>
-          <li>Save your result in a learning portfolio.</li>
-        </ul>
-      </section>
-
-      <section class="lesson-section">
-        <h3>📚 Useful learning resources</h3>
-
-        <div class="lesson-resources">
-          ${resources.slice(0, 5).map(resource => `
-            <a
-              href="${resource.url}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <strong>${escapeHTML(resource.name)}</strong>
-              <span>${escapeHTML(resource.description)}</span>
-            </a>
-          `).join("")}
-        </div>
-      </section>
+      <div class="lesson-tip">
+        <strong>Learning Tip:</strong>
+        Review the main ideas before taking the lesson
+        assessment.
+      </div>
 
     </div>
   `;
 }
+
+const JozzyQuizBank = {
+  "artificial-intelligence": [
+    {
+      question: "What is the main purpose of artificial intelligence?",
+      options: [
+        "To enable machines to perform tasks that normally require human intelligence",
+        "To replace every computer",
+        "To increase internet speed",
+        "To store electricity"
+      ],
+      answer: 0,
+      explanation: "AI enables machines to perform tasks such as learning, recognising patterns and solving problems."
+    },
+    {
+      question: "What is a prompt in AI?",
+      options: [
+        "A computer password",
+        "An instruction or request given to an AI system",
+        "A type of computer screen",
+        "An internet connection"
+      ],
+      answer: 1,
+      explanation: "A prompt tells an AI system what you want it to do."
+    }
+  ],
+
+  "ai-storytelling": [
+    {
+      question: "Why is character consistency important?",
+      options: [
+        "It makes scenes shorter",
+        "It keeps a character recognisable across scenes",
+        "It removes the storyline",
+        "It automatically adds music"
+      ],
+      answer: 1,
+      explanation: "Consistent character descriptions help preserve the same appearance throughout a story."
+    },
+    {
+      question: "What should a good story contain?",
+      options: [
+        "Only random conversations",
+        "No characters",
+        "Characters, conflict and resolution",
+        "Only background music"
+      ],
+      answer: 2,
+      explanation: "A compelling story usually has characters, a central conflict and a meaningful resolution."
+    }
+  ],
+
+  "graphic-design": [
+    {
+      question: "What is visual hierarchy?",
+      options: [
+        "Making everything the same size",
+        "Using only one colour",
+        "Arranging elements to guide attention",
+        "Removing all images"
+      ],
+      answer: 2,
+      explanation: "Visual hierarchy guides viewers towards the most important information first."
+    },
+    {
+      question: "What is typography?",
+      options: [
+        "The arrangement and styling of text",
+        "The size of a computer",
+        "A video transition",
+        "A website hosting service"
+      ],
+      answer: 0,
+      explanation: "Typography concerns how fonts and text are selected and arranged."
+    }
+  ],
+
+  "video-editing": [
+    {
+      question: "What is a video timeline used for?",
+      options: [
+        "Increasing camera resolution",
+        "Arranging clips and audio over time",
+        "Charging a camera",
+        "Connecting to Wi-Fi"
+      ],
+      answer: 1,
+      explanation: "The timeline organises video clips, audio, titles and effects."
+    },
+    {
+      question: "Why should an editor remove unnecessary footage?",
+      options: [
+        "To make the video confusing",
+        "To reduce sound quality",
+        "To improve pacing and keep viewers engaged",
+        "To remove the story"
+      ],
+      answer: 2,
+      explanation: "Removing unnecessary sections makes a video clearer and more engaging."
+    }
+  ],
+
+  "content-creation": [
+    {
+      question: "What is a content niche?",
+      options: [
+        "A camera application",
+        "A specific subject area or audience a creator focuses on",
+        "A social media password",
+        "A video file format"
+      ],
+      answer: 1,
+      explanation: "A niche gives a creator a clear subject focus and helps attract an interested audience."
+    },
+    {
+      question: "What is a content calendar?",
+      options: [
+        "A plan for organising and scheduling content",
+        "A video filter",
+        "A payment method",
+        "A camera setting"
+      ],
+      answer: 0,
+      explanation: "A content calendar helps creators plan what to publish and when."
+    }
+  ],
+
+  "digital-marketing": [
+    {
+      question: "What does SEO stand for?",
+      options: [
+        "Social Engagement Operation",
+        "Search Engine Optimisation",
+        "System Editing Option",
+        "Sales Email Organisation"
+      ],
+      answer: 1,
+      explanation: "SEO improves websites and content so they can appear more prominently in search results."
+    },
+    {
+      question: "What is a target audience?",
+      options: [
+        "Everyone on the internet",
+        "A group of competitors",
+        "The specific people a campaign aims to reach",
+        "Only people who own computers"
+      ],
+      answer: 2,
+      explanation: "A target audience is the group most likely to be interested in a product or service."
+    }
+  ],
+
+  "making-money-online": [
+    {
+      question: "What is freelancing?",
+      options: [
+        "Offering services independently to clients",
+        "Receiving money without providing value",
+        "Buying a computer",
+        "Posting pictures every day"
+      ],
+      answer: 0,
+      explanation: "Freelancers sell their skills and services to clients, often through projects or contracts."
+    },
+    {
+      question: "What is an important first step when selling a digital service?",
+      options: [
+        "Copying another person's business",
+        "Identifying a skill people are willing to pay for",
+        "Buying expensive equipment immediately",
+        "Ignoring potential customers"
+      ],
+      answer: 1,
+      explanation: "A useful skill that solves a real customer problem is a strong starting point."
+    }
+  ],
+
+  "youtube-business": [
+    {
+      question: "What is the purpose of a YouTube thumbnail?",
+      options: [
+        "To edit audio",
+        "To replace the video",
+        "To visually represent a video and attract clicks",
+        "To automatically monetise a channel"
+      ],
+      answer: 2,
+      explanation: "A thumbnail helps viewers understand the video topic and decide whether to watch."
+    },
+    {
+      question: "What does audience retention measure?",
+      options: [
+        "How long viewers continue watching a video",
+        "How many cameras a creator owns",
+        "The cost of editing software",
+        "The number of video files stored"
+      ],
+      answer: 0,
+      explanation: "Audience retention shows how much of a video viewers watch before leaving."
+    }
+  ],
+
+  "live-streaming": [
+    {
+      question: "What is OBS Studio commonly used for?",
+      options: [
+        "Creating bank accounts",
+        "Recording and live-streaming video",
+        "Designing websites only",
+        "Writing documents"
+      ],
+      answer: 1,
+      explanation: "OBS Studio is software for recording video and producing live broadcasts."
+    },
+    {
+      question: "Why should a streamer test their microphone before going live?",
+      options: [
+        "To increase screen brightness",
+        "To change their internet provider",
+        "To ensure viewers can hear clear audio",
+        "To make the stream longer"
+      ],
+      answer: 2,
+      explanation: "Testing audio helps prevent poor sound quality during a live broadcast."
+    }
+  ],
+
+  "web-development": [
+    {
+      question: "What is HTML mainly used for?",
+      options: [
+        "Structuring content on web pages",
+        "Editing audio",
+        "Protecting computers from viruses",
+        "Managing bank transactions"
+      ],
+      answer: 0,
+      explanation: "HTML defines the structure and meaning of web page content."
+    },
+    {
+      question: "What does CSS do?",
+      options: [
+        "Stores website passwords",
+        "Styles and controls the appearance of web pages",
+        "Creates internet connections",
+        "Replaces HTML completely"
+      ],
+      answer: 1,
+      explanation: "CSS controls visual presentation, including colours, spacing, typography and layouts."
+    }
+  ],
+
+  "cybersecurity": [
+    {
+      question: "Which is a strong cybersecurity practice?",
+      options: [
+        "Sharing passwords",
+        "Using one password everywhere",
+        "Using unique passwords and multi-factor authentication",
+        "Ignoring updates"
+      ],
+      answer: 2,
+      explanation: "Unique passwords and multi-factor authentication make unauthorised access more difficult."
+    },
+    {
+      question: "What is phishing?",
+      options: [
+        "A fraudulent attempt to trick people into revealing information",
+        "A computer programming language",
+        "A safe backup method",
+        "A type of computer monitor"
+      ],
+      answer: 0,
+      explanation: "Phishing uses deceptive messages or websites to steal information or gain access to accounts."
+    }
+  ],
+
+  "entrepreneurship": [
+    {
+      question: "What should an entrepreneur investigate before launching a business?",
+      options: [
+        "Only the business logo",
+        "Customer needs and market demand",
+        "Their favourite colour",
+        "The number of personal photographs"
+      ],
+      answer: 1,
+      explanation: "Market research helps determine whether a business idea solves a real customer problem."
+    },
+    {
+      question: "What is a value proposition?",
+      options: [
+        "A list of employees",
+        "A business location",
+        "A clear explanation of the value a product or service offers",
+        "A company's electricity bill"
+      ],
+      answer: 2,
+      explanation: "A value proposition explains why customers should choose a particular product or service."
+    }
+  ],
+
+  "human-psychology": [
+    {
+      question: "What does psychology study?",
+      options: [
+        "Only physical brain structure",
+        "Behaviour and mental processes",
+        "Financial markets",
+        "The movement of planets"
+      ],
+      answer: 1,
+      explanation: "Psychology is the scientific study of behaviour and mental processes."
+    },
+    {
+      question: "What is memory?",
+      options: [
+        "The process of encoding, storing and retrieving information",
+        "The ability to run faster",
+        "A type of computer cable",
+        "A method of earning money"
+      ],
+      answer: 0,
+      explanation: "Memory involves taking in information, retaining it and retrieving it when needed."
+    }
+  ],
+
+  "financial-literacy": [
+    {
+      question: "What is a budget?",
+      options: [
+        "A type of bank card",
+        "A loan agreement",
+        "A plan for managing income and expenses",
+        "A business advertisement"
+      ],
+      answer: 2,
+      explanation: "A budget helps organise how money is earned, spent and saved."
+    },
+    {
+      question: "Why is an emergency fund useful?",
+      options: [
+        "It guarantees investment profits",
+        "It provides money for unexpected expenses",
+        "It removes every financial risk",
+        "It replaces all income"
+      ],
+      answer: 1,
+      explanation: "An emergency fund can help cover unexpected costs without immediately relying on debt."
+    }
+  ],
+
+  "personal-development": [
+    {
+      question: "What makes a goal easier to track?",
+      options: [
+        "Keeping it secret",
+        "Making it vague",
+        "Changing it every day",
+        "Making it specific and measurable"
+      ],
+      answer: 3,
+      explanation: "Specific and measurable goals make progress easier to monitor."
+    },
+    {
+      question: "What is a productive habit?",
+      options: [
+        "A repeated behaviour that supports a useful outcome",
+        "An activity that prevents learning",
+        "A random action performed once",
+        "Avoiding every responsibility"
+      ],
+      answer: 0,
+      explanation: "Productive habits are repeated actions that help support goals and personal effectiveness."
+    }
+  ]
+};
+
+  
 
 // ---------- LESSON VIEWER ----------
 
