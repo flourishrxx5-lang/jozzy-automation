@@ -1573,6 +1573,53 @@ function createLessonContent(school, module, lesson) {
 }
 
 /* ==========================================
+   CREATE SCHOOL QUIZ DISPLAY
+   ========================================== */
+
+function createQuizMarkup(school) {
+  const questions = getSchoolQuiz(school.id);
+  const question = questions[0];
+
+  if (!question) {
+    return `
+      <section class="lesson-quiz">
+        <h3>Lesson Assessment</h3>
+        <p>No assessment is available yet.</p>
+      </section>
+    `;
+  }
+
+  const optionsHTML = question.options.map((option, index) => `
+    <button
+      type="button"
+      class="quiz-option"
+      data-quiz-choice="${index}"
+    >
+      ${escapeHTML(option)}
+    </button>
+  `).join("");
+
+  return `
+    <section
+      class="lesson-quiz"
+      data-quiz-school="${escapeHTML(school.id)}"
+    >
+      <h3>Test Your Knowledge</h3>
+
+      <p class="quiz-question">
+        ${escapeHTML(question.question)}
+      </p>
+
+      <div class="quiz-options">
+        ${optionsHTML}
+      </div>
+
+      <p class="quiz-feedback" aria-live="polite"></p>
+    </section>
+  `;
+}
+
+/* ==========================================
    JOZZY ACADEMY — SCHOOL QUIZ BANK
    PART 3: SUBJECT-SPECIFIC ASSESSMENTS
    ========================================== */
