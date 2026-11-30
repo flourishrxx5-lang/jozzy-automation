@@ -2084,33 +2084,85 @@ function completeLesson() {
 
 // ---------- QUIZ INTERACTION ----------
 
+
 function handleQuizAnswer(button) {
   const viewer = lessonViewer;
-  if (!viewer) return;
+  if (!viewer || !button || button.disabled) return;
 
-  const options = viewer.querySelectorAll(".quiz-option");
-  const feedback = viewer.querySelector(".quiz-feedback");
+  const quiz = button.closest(".lesson-quiz");
+  if (!quiz) return;
 
-  if (!feedback || button.disabled) return;
+  const schoolId = quiz.dataset.quizSchool;
+  const questions = getSchoolQuiz(schoolId);
+  const question = questions[0];
 
+  if (!question) return;
+
+  const selectedAnswer = Number(button.dataset.quizChoice);
+  const isCorrect = selectedAnswer === question.answer;
+
+  const options = quiz.querySelectorAll(".quiz-option");
+  const feedback = quiz.querySelector(".quiz-feedback");
+
+  if (!feedback) return;
+
+  // Prevent answering more than once
   options.forEach(option => {
     option.disabled = true;
 
-    if (option.dataset.answer === "correct") {
+    const optionIndex = Number(option.dataset.quizChoice);
+
+    if (optionIndex === question.answer) {
       option.classList.add("correct");
+    }
+
+    if (
+      optionIndex === selectedAnswer &&
+      !isCorrect
+    ) {
+      option.classList.add("incorrect");
     }
   });
 
-  if (button.dataset.answer === "correct") {
+  // Save quiz result
+  if (!JozzyAcademy.progress.quizScores) {
+    JozzyAcademy.progress.quizScores = {};
+  }
+
+  const lesson = activeLesson;
+
+  if (lesson) {
+    const lessonId = getLessonId(
+      lesson.schoolIndex,
+      lesson.moduleIndex,
+      lesson.lessonIndex
+    );
+
+    JozzyAcademy.progress.quizScores[lessonId] = {
+      score: isCorrect ? 1 : 0,
+      total: 1,
+      answered: true
+    };
+
+    saveProgress();
+  }
+
+  // Show feedback and explanation
+  feedback.classList.remove("success", "error");
+
+  if (isCorrect) {
     feedback.textContent =
-      "Correct! Understanding improves when you study and practise.";
+      "Correct! " + question.explanation;
+
     feedback.classList.add("success");
   } else {
     feedback.textContent =
-      "Not quite. Review the lesson and try to understand the practical steps.";
+      "Not quite. " + question.explanation;
+
     feedback.classList.add("error");
   }
 }
+
 
 // ---------- CLICK EVENTS ----------
 
