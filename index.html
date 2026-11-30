@@ -1,23 +1,151 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101b2d">
-<meta name="description" content="Jozzy AI Automation — learn AI, digital business, marketing and entrepreneurship.">
-<title>Jozzy AI Automation</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <meta name="description" content="Jozzy AI Automation — learn AI, digital business, marketing and entrepreneurship.">
+  <title>Jozzy AI Automation</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-<header class="topbar"><a class="brand" href="#"><span class="mark">J</span><span>JOZZY <b>AI AUTOMATION</b></span></a><button id="menu" aria-label="Open menu">☰</button></header>
+
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="Jozzy AI Automation home">
+    <span class="mark">J</span>
+    <span>JOZZY <b>AI AUTOMATION</b></span>
+  </a>
+  <button id="menu" aria-label="Open menu" aria-controls="sidebar">☰</button>
+</header>
+
 <div class="layout">
-<aside id="sidebar"><p class="eyebrow">LEARNING SPACE</p><a class="active" href="#home">⌂ Dashboard</a><a href="#schools">▤ Schools & Courses</a><a href="#tutor">✦ Palchi AI Tutor</a><a href="#notebook">▧ My Notebook</a><a href="#progress">◷ My Progress</a><div class="side-note"><b>Learn. Build. Automate.</b><small>Your journey starts here.</small></div></aside>
-<main id="home">
-<section class="hero"><div><p class="eyebrow">WELCOME TO YOUR FUTURE</p><h1>Learn skills.<br><span>Build possibilities.</span></h1><p>A practical academy for artificial intelligence, online business, digital marketing and entrepreneurship — taught in simple, everyday language.</p><a class="cta" href="#schools">Explore the academy →</a></div><div class="art"><div class="glow">✦</div><span>LEARN • CREATE • GROW</span></div></section>
-<section class="features"><article><b>01 · LEARN</b><h3>Clear lessons</h3><p>Understand every topic from the ground up.</p></article><article><b>02 · PRACTISE</b><h3>Real projects</h3><p>Build skills through guided assignments.</p></article><article><b>03 · PROGRESS</b><h3>Track growth</h3><p>Move forward as you master each skill.</p></article></section>
-<section id="schools"><p class="eyebrow">THE MASTER CURRICULUM</p><h2>Explore our learning schools</h2><div class="grid" id="schoolGrid"></div></section>
-<section class="tutor" id="tutor"><div><p class="eyebrow">YOUR LEARNING COMPANION</p><h2>Meet Palchi AI Tutor</h2><p>Your future study companion for asking questions and understanding difficult lessons. Secure AI connection will be configured in a later stage.</p></div><span class="tutor-icon">✦</span></section>
-<footer>© <span id="year"></span> Jozzy AI Automation · Learn responsibly. Build with purpose.</footer>
-<section id="lessonViewer" hidden></section>
-</main></div><script src="app.js"></script>
-</body></html>
+
+  <aside id="sidebar">
+    <p class="eyebrow">LEARNING SPACE</p>
+
+    <a class="active" href="#home">⌂ Dashboard</a>
+    <a href="#schools">▤ Schools & Courses</a>
+    <a href="#tutor">✦ Palchi AI Tutor</a>
+    <a href="#notebook">▧ My Notebook</a>
+    <a href="#progress">◷ My Progress</a>
+
+    <div class="side-note">
+      <b>Learn. Build. Automate.</b>
+      <small>Your journey starts here.</small>
+    </div>
+  </aside>
+
+  <main id="home">
+
+    <!-- PREMIUM HERO SECTION -->
+    <section class="hero">
+
+      <div class="hero-copy">
+        <p class="eyebrow">WELCOME TO YOUR FUTURE</p>
+
+        <h1>
+          JOZZY AI
+          <span>AUTOMATION</span>
+        </h1>
+
+        <h2>Learn skills. Build possibilities.</h2>
+
+        <p>
+          Your practical learning space for artificial intelligence,
+          online business, digital marketing, creative technology
+          and entrepreneurship.
+        </p>
+
+        <a class="cta" href="#schools">
+          Explore the academy →
+        </a>
+
+        <div class="hero-points">
+          <span>✦ Learn</span>
+          <span>✦ Create</span>
+          <span>✦ Grow</span>
+        </div>
+      </div>
+
+      <div class="art">
+        <div class="glow">✦</div>
+
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+
+        <div class="hero-emblem">
+          <span>J</span>
+        </div>
+
+        <div class="hero-visual-label">
+          <strong>YOUR FUTURE STARTS HERE</strong>
+          <small>Learn • Create • Automate</small>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- LEARNING BENEFITS -->
+    <section class="features">
+
+      <article>
+        <b>01 · LEARN</b>
+        <h3>Clear lessons</h3>
+        <p>Understand every topic from the ground up.</p>
+      </article>
+
+      <article>
+        <b>02 · PRACTISE</b>
+        <h3>Real projects</h3>
+        <p>Build skills through guided assignments.</p>
+      </article>
+
+      <article>
+        <b>03 · PROGRESS</b>
+        <h3>Track growth</h3>
+        <p>Move forward as you master each skill.</p>
+      </article>
+
+    </section>
+
+    <!-- ALL 15 LEARNING SCHOOLS -->
+    <section id="schools">
+      <p class="eyebrow">THE MASTER CURRICULUM</p>
+      <h2>Explore our learning schools</h2>
+
+      <div class="grid" id="schoolGrid"></div>
+    </section>
+
+    <!-- PALCHI AI TUTOR -->
+    <section class="tutor" id="tutor">
+      <div>
+        <p class="eyebrow">YOUR LEARNING COMPANION</p>
+        <h2>Meet Palchi AI Tutor</h2>
+        <p>
+          Your future study companion for asking questions
+          and understanding difficult lessons. Secure AI
+          connection will be configured in a later stage.
+        </p>
+      </div>
+
+      <span class="tutor-icon">✦</span>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Jozzy AI Automation
+      · Learn responsibly. Build with purpose.
+    </footer>
+
+    <!-- KEEP THE LESSON VIEWER -->
+    <section id="lessonViewer" hidden></section>
+
+  </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
