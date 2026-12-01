@@ -1841,69 +1841,7 @@ const JozzyQuizBank = {
 function getSchoolQuiz(schoolId) {
   return JozzyQuizBank[schoolId] || [];
 }
-/* ==========================================
-   CREATE LESSON CONTENT
-   ========================================== */
 
-function createLessonContent(school, module, lesson) {
-  const title = escapeHTML(lesson);
-  const moduleTitle = escapeHTML(module.title);
-  const schoolTitle = escapeHTML(school.title);
-
-  return `
-    <div class="lesson-content">
-
-      <span class="lesson-label">
-        ${escapeHTML(school.category || "JOZZY ACADEMY")}
-      </span>
-
-      <h2>${title}</h2>
-
-      <p class="lesson-intro">
-        Welcome to this lesson in ${schoolTitle}.
-        This lesson will help you understand
-        ${title.toLowerCase()} and how it connects
-        to ${moduleTitle}.
-      </p>
-
-      <div class="lesson-section">
-        <h3>What You Will Learn</h3>
-        <p>
-          In this lesson, you will explore the key ideas,
-          concepts and practical knowledge related to
-          ${title.toLowerCase()}.
-        </p>
-      </div>
-
-      <div class="lesson-section">
-        <h3>Understanding the Topic</h3>
-        <p>
-          Learning ${title.toLowerCase()} starts with
-          understanding its basic principles. Take your
-          time to study each idea and think about how
-          you can apply it in real situations.
-        </p>
-      </div>
-
-      <div class="lesson-section">
-        <h3>Practical Application</h3>
-        <p>
-          Try to connect what you have learned to
-          real-world examples. Practice is an important
-          part of building confidence and improving
-          your skills.
-        </p>
-      </div>
-
-      <div class="lesson-tip">
-        <strong>Learning Tip:</strong>
-        Review the main ideas before taking the lesson
-        assessment.
-      </div>
-
-    </div>
-  `;
-}
 
 const JozzyQuizBank = {
   "artificial-intelligence": [
@@ -2282,7 +2220,9 @@ const JozzyQuizBank = {
   ]
 };
 
-  
+  function getSchoolQuiz(schoolId) {
+  return JozzyQuizBank[schoolId] || [];
+}
 
 // ---------- LESSON VIEWER ----------
 
